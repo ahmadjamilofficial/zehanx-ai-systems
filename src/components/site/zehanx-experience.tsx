@@ -44,12 +44,12 @@ function DataCanvas() {
       ctx.clearRect(0,0,w,h);
       const cx=w*.70+px*10, cy=h*.48+py*8, radius=Math.min(w,h)*(w<700?.29:.34), rot=now*.00012+scroll*2.1;
       const points=nodes.map(n=>{const x=n.x*Math.cos(rot)-n.z*Math.sin(rot),z=n.x*Math.sin(rot)+n.z*Math.cos(rot),p=1/(1.9-z*.42);return{x:cx+x*radius*p,y:cy+n.y*radius*p,z};});
-      ctx.save();ctx.translate(cx,cy);ctx.strokeStyle="rgba(220,222,228,.13)";ctx.lineWidth=1;
+      ctx.save();ctx.translate(cx,cy);ctx.strokeStyle="rgba(255,255,255,.16)";ctx.lineWidth=1;
       for(let i=0;i<3;i++){ctx.beginPath();ctx.ellipse(0,0,radius*(1.08+i*.15),radius*(.34+i*.06),-.34+i*.34,0,Math.PI*2);ctx.stroke();}
       ctx.setLineDash([2,9]);ctx.beginPath();ctx.arc(0,0,radius*1.45,0,Math.PI*2);ctx.stroke();ctx.setLineDash([]);ctx.restore();
-      for(let i=0;i<points.length;i++){const a=points[i];if(a.z<-.25)continue;for(let j=i+1;j<points.length;j++){const b=points[j];if(b.z<-.25)continue;const dist=Math.hypot(a.x-b.x,a.y-b.y);if(dist<(w<700?34:48)){ctx.strokeStyle="rgba(215,218,224,"+((1-dist/48)*.20*Math.max(.25,a.z))+")";ctx.lineWidth=.65;ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);ctx.stroke();}}}
-      points.forEach(p=>{ctx.fillStyle="rgba(237,239,243,"+(.24+Math.max(0,p.z)*.58)+")";ctx.beginPath();ctx.arc(p.x,p.y,p.z>.55?1.8:1.1,0,Math.PI*2);ctx.fill();});
-      const sweep=((scroll*1.8+now*.000025)%1)*h, grad=ctx.createLinearGradient(0,sweep-70,0,sweep+70);grad.addColorStop(0,"rgba(220,222,228,0)");grad.addColorStop(.5,"rgba(220,222,228,.08)");grad.addColorStop(1,"rgba(220,222,228,0)");ctx.fillStyle=grad;ctx.fillRect(0,sweep-70,w,140);
+      for(let i=0;i<points.length;i++){const a=points[i];if(a.z<-.25)continue;for(let j=i+1;j<points.length;j++){const b=points[j];if(b.z<-.25)continue;const dist=Math.hypot(a.x-b.x,a.y-b.y);if(dist<(w<700?34:48)){ctx.strokeStyle="rgba(255,255,255,"+((1-dist/48)*.20*Math.max(.25,a.z))+")";ctx.lineWidth=.65;ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);ctx.stroke();}}}
+      points.forEach(p=>{ctx.fillStyle="rgba(255,255,255,"+(.24+Math.max(0,p.z)*.58)+")";ctx.beginPath();ctx.arc(p.x,p.y,p.z>.55?1.8:1.1,0,Math.PI*2);ctx.fill();});
+      const sweep=((scroll*1.8+now*.000025)%1)*h, grad=ctx.createLinearGradient(0,sweep-70,0,sweep+70);grad.addColorStop(0,"rgba(255,255,255,0)");grad.addColorStop(.5,"rgba(255,255,255,.10)");grad.addColorStop(1,"rgba(255,255,255,0)");ctx.fillStyle=grad;ctx.fillRect(0,sweep-70,w,140);
       if(!reduced)raf=requestAnimationFrame(draw);
     };
     draw(0);if(!reduced)raf=requestAnimationFrame(draw);
