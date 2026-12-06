@@ -20,6 +20,8 @@ import { Route as InsightsRouteImport } from './routes/insights'
 import { Route as InsightSlugRouteImport } from './routes/insights/$slug'
 import { Route as LpSlugRouteImport } from './routes/lp/$slug'
 import { Route as ProjectInquiryRouteImport } from './routes/api.project-inquiry'
+import { Route as RequestDemoRouteImport } from './routes/request-demo'
+import { Route as DemoRequestApiRouteImport } from './routes/api.demo-request'
 
 const IndexRoute = IndexRouteImport.update({ id: '/', path: '/', getParentRoute: () => rootRouteImport } as any)
 const AboutRoute = AboutRouteImport.update({ id: '/about', path: '/about', getParentRoute: () => rootRouteImport } as any)
@@ -39,6 +41,8 @@ const InsightsRoute = InsightsRouteImport.update({ id: '/insights', path: '/insi
 const InsightSlugRoute = InsightSlugRouteImport.update({ id: '/insights/$slug', path: '/insights/$slug', getParentRoute: () => rootRouteImport } as any)
 const LpSlugRoute = LpSlugRouteImport.update({ id: '/lp/$slug', path: '/lp/$slug', getParentRoute: () => rootRouteImport } as any)
 const ProjectInquiryRoute = ProjectInquiryRouteImport.update({ id: '/api/project-inquiry', path: '/api/project-inquiry', getParentRoute: () => rootRouteImport } as any)
+const RequestDemoRoute = RequestDemoRouteImport.update({ id: '/request-demo', path: '/request-demo', getParentRoute: () => rootRouteImport } as any)
+const DemoRequestApiRoute = DemoRequestApiRouteImport.update({ id: '/api/demo-request', path: '/api/demo-request', getParentRoute: () => rootRouteImport } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -59,6 +63,8 @@ export interface FileRoutesByFullPath {
   '/insights/$slug': typeof InsightSlugRoute
   '/lp/$slug': typeof LpSlugRoute
   '/api/project-inquiry': typeof ProjectInquiryRoute
+  '/request-demo': typeof RequestDemoRoute
+  '/api/demo-request': typeof DemoRequestApiRoute
 }
 export interface FileRoutesByTo extends FileRoutesByFullPath {}
 export interface FileRoutesById extends FileRoutesByFullPath {}
@@ -89,6 +95,8 @@ export interface RootRouteChildren {
   InsightSlugRoute: typeof InsightSlugRoute
   LpSlugRoute: typeof LpSlugRoute
   ProjectInquiryRoute: typeof ProjectInquiryRoute
+  RequestDemoRoute: typeof RequestDemoRoute
+  DemoRequestApiRoute: typeof DemoRequestApiRoute
 }
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
@@ -110,12 +118,14 @@ declare module '@tanstack/react-router' {
     '/insights/$slug': { id: '/insights/$slug'; path: '/insights/$slug'; fullPath: '/insights/$slug'; preLoaderRoute: typeof InsightSlugRouteImport; parentRoute: typeof rootRouteImport }
     '/lp/$slug': { id: '/lp/$slug'; path: '/lp/$slug'; fullPath: '/lp/$slug'; preLoaderRoute: typeof LpSlugRouteImport; parentRoute: typeof rootRouteImport }
     '/api/project-inquiry': { id: '/api/project-inquiry'; path: '/api/project-inquiry'; fullPath: '/api/project-inquiry'; preLoaderRoute: typeof ProjectInquiryRouteImport; parentRoute: typeof rootRouteImport }
+    '/request-demo': { id: '/request-demo'; path: '/request-demo'; fullPath: '/request-demo'; preLoaderRoute: typeof RequestDemoRouteImport; parentRoute: typeof rootRouteImport }
+    '/api/demo-request': { id: '/api/demo-request'; path: '/api/demo-request'; fullPath: '/api/demo-request'; preLoaderRoute: typeof DemoRequestApiRouteImport; parentRoute: typeof rootRouteImport }
   }
 }
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute, AboutRoute, ContactRoute, PlatformsRoute, IndustriesRoute, ApproachRoute,
   ServiceSlugRoute, IndustrySlugRoute, WorkRoute, PlanProjectRoute, PricingRoute,
   PrivacyRoute, SecurityRoute, TermsRoute, InsightsRoute, InsightSlugRoute, LpSlugRoute,
-  ProjectInquiryRoute
+  ProjectInquiryRoute, RequestDemoRoute, DemoRequestApiRoute
 }
 export const routeTree = rootRouteImport._addFileChildren(rootRouteChildren)._addFileTypes<FileRouteTypes>()
