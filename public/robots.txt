@@ -2,9 +2,5 @@ User-agent: *
 Allow: /
 Disallow: /api/
 Disallow: /admin/
-Disallow: /_next/
-Disallow: /assets/
-
-Crawl-delay: 1
 
 Sitemap: https://zehanxtech.vercel.app/sitemap.xml
