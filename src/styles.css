@@ -511,3 +511,35 @@ html,body,#root,.zx-site,.zx-scroll-experience,.zx-experience-loader,
 .zx-final-cta .zx-button-outline:hover{background:rgba(0,0,0,.07)!important;color:#000!important}
 .zx-site a.bg-primary,.zx-site button.bg-primary,.zx-site [class~="bg-primary"]{background:#fff!important;color:#000!important}
 .zx-site a.bg-primary svg,.zx-site button.bg-primary svg{color:#000!important}
+
+
+/* Footer and closing CTA contrast: keep text legible in every state */
+.zx-footer a.zx-round-link,
+.zx-footer a.zx-round-link:visited {
+  background:#000000!important;
+  color:#ffffff!important;
+  border-color:rgba(255,255,255,.65)!important;
+}
+.zx-footer a.zx-round-link svg { color:#ffffff!important; }
+.zx-footer a.zx-round-link:hover,
+.zx-footer a.zx-round-link:focus-visible {
+  background:#ffffff!important;
+  color:#000000!important;
+  border-color:#ffffff!important;
+}
+.zx-footer a.zx-round-link:hover svg,
+.zx-footer a.zx-round-link:focus-visible svg { color:#000000!important; }
+
+/* Any white-filled action inside the light closing CTA must use dark text. */
+.zx-final-cta a[class*="bg-white"],
+.zx-final-cta button[class*="bg-white"],
+.zx-final-cta a[class*="bg-primary"],
+.zx-final-cta button[class*="bg-primary"] {
+  background:#ffffff!important;
+  color:#000000!important;
+  border-color:#000000!important;
+}
+.zx-final-cta a[class*="bg-white"] svg,
+.zx-final-cta button[class*="bg-white"] svg,
+.zx-final-cta a[class*="bg-primary"] svg,
+.zx-final-cta button[class*="bg-primary"] svg { color:#000000!important; }
