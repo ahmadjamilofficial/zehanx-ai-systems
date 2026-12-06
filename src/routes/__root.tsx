@@ -29,8 +29,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { name: "keywords", content: "AI development company, machine learning engineering, custom software development, data engineering, data pipelines, AI agents, business automation, dashboards, web applications, Pakistan" },
       { property: "og:site_name", content: "ZehanX Tech" },
       { property: "og:type", content: "website" },
-      { property: "og:image", content: "https://zehanxtech.vercel.app/og-image.jpg" },
-      { name: "twitter:card", content: "summary_large_image" },
+      { name: "twitter:card", content: "summary" },
       { name: "twitter:site", content: "@ZehanxTech" }
     ],
     links: [
