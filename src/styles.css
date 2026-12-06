@@ -373,10 +373,10 @@ button{font:inherit}
 
 /* Pure-black responsive finish: desktop, iPad/tablet and mobile */
 html,body,.zx-site{background:#000000!important;color:#ffffff}
-.zx-site{background:radial-gradient(ellipse at 72% 12%,rgba(255,255,255,.055),transparent 34%),#000000}
+.zx-site{background:#000000}
 .zx-scroll-experience{background:#000000!important;color:#ffffff}
-.zx-experience-loader{background:radial-gradient(circle at 50% 50%,#101010 0%,#000000 72%)}
-.zx-experience-fallback{background:radial-gradient(ellipse at 50% 35%,rgba(255,255,255,.08),transparent 55%),#000000}
+.zx-experience-loader{background:#000000}
+.zx-experience-fallback{background:#000000}
 .zx-header .zx-menu-toggle{background:#ffffff;color:#000000;border:1px solid #ffffff}
 .zx-mobile-menu{background:rgba(0,0,0,.97)}
 .zx-hero:before{background:linear-gradient(90deg,rgba(0,0,0,.99) 0%,rgba(0,0,0,.88) 43%,rgba(0,0,0,.24) 100%),linear-gradient(0deg,rgba(0,0,0,.98),transparent 58%)}
@@ -391,7 +391,7 @@ html,body,.zx-site{background:#000000!important;color:#ffffff}
 .zx-final-cta .zx-button-outline:hover{background:rgba(0,0,0,.07)}
 .zx-demo-fields input,.zx-demo-fields select,.zx-demo-fields textarea{background:#000000;color:#ffffff;border-color:rgba(255,255,255,.24)}
 .zx-footer{background:#000000}
-.zx-logo-image{filter:brightness(0) invert(1) drop-shadow(0 0 8px rgba(255,255,255,.12))}
+.zx-logo-image{filter:none!important;mix-blend-mode:normal!important}
 .zx-button-light,.zx-exp-pill-fill,.zx-exp-pill:hover{background:#ffffff;color:#000000;border-color:#ffffff}
 .zx-button-outline,.zx-exp-pill{color:#ffffff;border-color:rgba(255,255,255,.55)}
 .zx-exp-copy h1 em,.zx-hero-copy h1 em,.zx-section-heading h2 em{color:#ffffff}
@@ -479,3 +479,23 @@ html,body,.zx-site{background:#000000!important;color:#ffffff}
 @media (prefers-reduced-motion:reduce){
   .zx-exp-section,.zx-exp-copy,.zx-exp-copy-inner{scroll-behavior:auto;transition:none!important}
 }
+
+
+/* Strict pitch-black surfaces; preserve the original brand asset colours */
+html,body,#root,.zx-site,.zx-scroll-experience,.zx-experience-loader,
+.zx-experience-fallback,.zx-header,.zx-mobile-menu,.zx-footer,
+.zx-hero,.zx-intro,.zx-platform-section,.zx-architecture-section,
+.zx-domain-section,.zx-industries-section,.zx-delivery-section,
+.zx-commercial-section,.zx-governance-section,.zx-section{
+  background:#000000!important;
+}
+.zx-product-card,.zx-domain-card,.zx-delivery-step,.zx-price-panel,
+.zx-architecture,.zx-demo-form,.zx-demo-success,.zx-security-ring{
+  background:#030303!important;
+}
+.zx-logo-image,.zx-loader-logo{
+  filter:none!important;
+  mix-blend-mode:normal!important;
+  opacity:1!important;
+}
+.zx-header .zx-menu-toggle{background:#ffffff!important;color:#000000!important}
