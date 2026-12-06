@@ -62,7 +62,7 @@ function Reveal({children,className="",delay=0}:{children:ReactNode;className?:s
   useEffect(()=>{const el=ref.current;if(!el)return;if(window.matchMedia("(prefers-reduced-motion: reduce)").matches){el.classList.add("zx-visible");return;}const ob=new IntersectionObserver(([entry])=>{if(entry.isIntersecting){el.classList.add("zx-visible");ob.disconnect();}},{threshold:.12,rootMargin:"0px 0px -5% 0px"});ob.observe(el);return()=>ob.disconnect();},[]);
   return <div ref={ref} className={"zx-reveal "+className} style={{transitionDelay:delay+"ms"}}>{children}</div>;
 }
-function Mark(){return <span className="zx-mark" aria-hidden="true"><i/><i/><i/><i/></span>;}
+function Mark(){return <img className="zx-logo-image" src="/favicon.png" alt="" aria-hidden="true"/>;}
 function Kicker({children}:{children:ReactNode}){return <span className="zx-kicker">{children}</span>;}
 function SectionTitle({index,eyebrow,title,body}:{index:string;eyebrow:string;title:ReactNode;body?:string}){return <div className="zx-section-heading"><Kicker>{index} / {eyebrow}</Kicker><h2>{title}</h2>{body&&<p>{body}</p>}</div>;}
 
@@ -81,20 +81,174 @@ function Shell({children,canvas=false}:{children:ReactNode;canvas?:boolean}){ret
 function ProductCard({item}:{item:typeof PLATFORMS[number]}){return <a className="zx-product-card" href={"/services/"+item.slug}><div className="zx-card-top"><span>{item.code} / {item.category}</span><ArrowUpRight size={17}/></div><div className="zx-card-graphic"><div className="zx-card-orbit"><span/><span/><span/><i/></div><span className="zx-card-index">{item.code}</span></div><h3>{item.name}</h3><h4>{item.line}</h4><p>{item.description}</p><div className="zx-card-bottom"><span>EXPLORE SYSTEM</span><ArrowRight size={15}/></div></a>;}
 function Architecture(){const stages=[["01","CONNECT","Databases · APIs · Documents"],["02","STRUCTURE","Models · Context · Provenance"],["03","UNDERSTAND","Analytics · Models · Evaluation"],["04","ACT","Workflows · Agents · People"]];const icons=[<Database/>,<Layers3/>,<BrainCircuit/>,<Workflow/>];return <div className="zx-architecture"><div className="zx-architecture-top"><span>ZEHANX SYSTEM ARCHITECTURE</span><span>FIG. 01 — DATA TO DECISION</span></div><div className="zx-flow">{stages.map((s,i)=><div className="zx-flow-stage" key={s[0]}><span>{s[0]}</span><div className="zx-flow-icon">{icons[i]}</div><strong>{s[1]}</strong><small>{s[2]}</small>{i<3&&<ArrowRight className="zx-flow-arrow"/>}</div>)}</div><div className="zx-architecture-bottom"><span>ONE GOVERNED OPERATING MODEL</span><span>HUMAN OVERSIGHT · AUDITABILITY · CONTROL</span></div></div>;}
 
-export function HomePage(){
- return <Shell canvas><main>
-  <section id="top" className="zx-hero"><div className="zx-hero-gridlines"/><div className="zx-hero-content"><div className="zx-hero-meta"><span><i className="zx-live-dot"/> INDEPENDENT SOFTWARE & SYSTEMS ENGINEERING</span><span>PAKISTAN · AVAILABLE GLOBALLY</span></div><div className="zx-hero-main"><div className="zx-hero-copy"><Kicker>ZEHANX TECH / SYSTEMS DIVISION</Kicker><h1>Complex systems.<br/><em>Clear decisions.</em></h1><p>We engineer the software, data foundations and intelligent workflows that help organisations see their operations clearly—and move with confidence.</p><div className="zx-hero-buttons"><a className="zx-button zx-button-light" href="/platforms">EXPLORE OUR SYSTEMS <ArrowUpRight size={16}/></a><a className="zx-button zx-button-outline" href={CAL_URL} target="_blank" rel="noreferrer">SCHEDULE A BRIEFING <ArrowUpRight size={16}/></a></div></div><div className="zx-hero-side"><div className="zx-orb-label top">OPERATIONAL INTELLIGENCE / 001</div><div className="zx-orb-center"><span>ZX</span><i>CONNECTED<br/>SYSTEMS</i></div><div className="zx-orb-label bottom">DATA → CONTEXT → ACTION</div><div className="zx-coordinates">31°31' N<br/>74°21' E</div></div></div><div className="zx-hero-bottom"><span>SCROLL TO EXPLORE <ArrowDown size={14}/></span><span>DATA SYSTEMS / APPLIED AI / CUSTOM SOFTWARE</span><span>01 — 09</span></div></div></section>
-  <section className="zx-intro zx-section"><div className="zx-intro-number"><span>01</span><span>THE PREMISE</span></div><Reveal className="zx-intro-statement"><h2>Information is everywhere.<br/><em>Understanding is not.</em></h2></Reveal><Reveal className="zx-intro-body" delay={100}><p>Critical work is often spread across disconnected databases, documents, dashboards and teams. ZehanX Tech brings those pieces into systems that are coherent, usable and built around the decisions that matter.</p><a className="zx-text-link" href="/approach">HOW WE APPROACH THE WORK <ArrowUpRight size={15}/></a></Reveal></section>
-  <section className="zx-platform-section zx-section" id="platforms"><div className="zx-section-top"><SectionTitle index="02" eyebrow="THE PLATFORM SUITE" title={<>A system for<br/><em>every layer of work.</em></>} body="A family of connected software systems—from data foundations to operational applications and agentic workflows. Each can stand alone or form part of a wider architecture."/><a className="zx-text-link" href="/platforms">VIEW ALL PLATFORMS <ArrowUpRight size={15}/></a></div><div className="zx-products-grid">{PLATFORMS.map(p=><Reveal key={p.slug}><ProductCard item={p}/></Reveal>)}</div></section>
-  <section className="zx-architecture-section zx-section"><div className="zx-section-top"><SectionTitle index="03" eyebrow="A CONNECTED ARCHITECTURE" title={<>From raw information<br/><em>to operational action.</em></>} body="We connect data, logic, software and people in one governed delivery model. The architecture is shaped around your systems—not the other way around."/></div><Reveal><Architecture/></Reveal><div className="zx-architecture-caption"><span>THE ZEHANX METHOD</span><p>Integrate what exists. Structure what matters. Apply intelligence where it helps. Keep people in control.</p></div></section>
-  <section className="zx-domain-section zx-section"><SectionTitle index="04" eyebrow="SPECIALIST CAPABILITIES" title={<>Built for the<br/><em>real operating environment.</em></>} body="Specialist software for complex environments, designed with authorisation, privacy, traceability and human oversight as first principles."/><div className="zx-domain-grid"><Reveal><article className="zx-domain-card"><div className="zx-domain-icon"><Eye/></div><span>04.1 / SITE & ASSET AWARENESS</span><h3>See the state of your<br/><em>physical operations.</em></h3><p>Authorised facility telemetry, equipment status, environmental events and maintenance signals—brought into a clear view for the teams responsible for the site and its assets.</p><ul><li>Asset and equipment monitoring</li><li>Site safety and environmental events</li><li>Operator acknowledgement and audit trails</li></ul><a href="/services/sentinel">EXPLORE SENTINEL <ArrowUpRight size={14}/></a></article></Reveal><Reveal delay={100}><article className="zx-domain-card"><div className="zx-domain-icon"><Network/></div><span>04.2 / HUMAN-SUPPLIED INSIGHT</span><h3>Make reports<br/><em>structured and useful.</em></h3><p>An analyst workspace for authorised reports, interview notes and human-submitted observations, with provenance, confidence notes and review history attached.</p><ul><li>Source provenance and evidence references</li><li>Analyst review and collaboration</li><li>Purpose-based access and retention</li></ul><a href="/services/signal">EXPLORE SIGNAL <ArrowUpRight size={14}/></a></article></Reveal></div><p className="zx-ethics-note"><ShieldCheck size={15}/> We build for transparent, authorised use. No covert personal tracking, biometric identification or automated individual suspicion scoring.</p></section>
-  <section className="zx-industries-section zx-section"><div className="zx-section-top"><SectionTitle index="05" eyebrow="INDUSTRIES" title={<>Software that understands<br/><em>the environment it serves.</em></>} body="The best systems are grounded in the realities of the people, processes and constraints around them."/><a className="zx-text-link" href="/industries">EXPLORE INDUSTRIES <ArrowUpRight size={15}/></a></div><div className="zx-industry-list">{INDUSTRIES.map((it,i)=><a key={it.slug} href={"/industries/"+it.slug}><span>0{i+1}</span><strong>{it.name}</strong><p>{it.description}</p><ArrowUpRight size={18}/></a>)}</div></section>
-  <section className="zx-delivery-section zx-section" id="approach"><SectionTitle index="06" eyebrow="HOW WE BUILD" title={<>Close to the problem.<br/><em>Accountable to the outcome.</em></>} body="We work from the operating challenge backwards: understand the decision, map the data, design the workflow and ship a system your team can actually use."/><div className="zx-delivery-grid">{[{n:"01",t:"DISCOVER",d:"Understand the mission, users, current systems and the decisions that need to improve."},{n:"02",t:"ARCHITECT",d:"Define data flows, system boundaries, interfaces, access and the smallest useful first release."},{n:"03",t:"ENGINEER",d:"Build, integrate and test the software with clear milestones and regular review."},{n:"04",t:"DEPLOY",d:"Launch, document, hand over and support the system as it becomes part of daily work."}].map((s,i)=><Reveal key={s.n} delay={i*60}><div className="zx-delivery-step"><span>{s.n}</span><h3>{s.t}</h3><p>{s.d}</p><div className="zx-step-line"/></div></Reveal>)}</div></section>
-  <section className="zx-commercial-section zx-section"><div className="zx-commercial-copy"><SectionTitle index="07" eyebrow="COMMERCIAL SOFTWARE" title={<>Not every problem<br/><em>needs a platform.</em></>} body="We also build the software businesses use every day: customer portals, internal tools, websites, e-commerce, databases, dashboards and custom applications."/><a className="zx-button zx-button-light" href="/services/forge">EXPLORE SOFTWARE DEVELOPMENT <ArrowUpRight size={15}/></a></div><div className="zx-price-panel"><div className="zx-price-row"><span>01 / SMALLER BUILDS</span><strong>$100–$500</strong><p>Focused websites, landing pages, simple internal tools and defined integrations.</p></div><div className="zx-price-row"><span>02 / COMPLEX BUILDS</span><strong>$800–$4,000</strong><p>Multi-page applications, business software, dashboards and connected workflows.</p></div><div className="zx-price-row"><span>03 / ENTERPRISE SYSTEMS</span><strong>SCOPED</strong><p>Data platforms, custom ML, agentic systems and multi-system deployments are scoped to requirements.</p></div><small>Indicative starting ranges. Final scope, deliverables and pricing are agreed in writing before work begins.</small></div></section>
-  <section className="zx-governance-section zx-section"><div className="zx-governance-visual"><div className="zx-security-ring"><LockKeyhole size={26}/><span>CONTROL<br/>BY DESIGN</span></div><div className="zx-security-label a">IDENTITY & ACCESS</div><div className="zx-security-label b">AUDIT & LINEAGE</div><div className="zx-security-label c">HUMAN APPROVAL</div><div className="zx-security-label d">DATA GOVERNANCE</div></div><div className="zx-governance-copy"><SectionTitle index="08" eyebrow="SECURITY & GOVERNANCE" title={<>Trust is not a feature<br/><em>added at the end.</em></>} body="Every engagement should be clear about what data is used, who can access it, what the system can do and how decisions are reviewed."/><ul><li><ShieldCheck/> Role-aware access and permissions</li><li><GitBranch/> Data provenance and change history</li><li><LockKeyhole/> Privacy-aware architecture and retention</li><li><Activity/> Monitoring, evaluation and human oversight</li></ul><a className="zx-text-link" href="/security">OUR SECURITY APPROACH <ArrowUpRight size={15}/></a></div></section>
-  <section className="zx-final-cta zx-section"><Kicker>ZEHANX TECH / LET'S BEGIN</Kicker><h2>Build a system<br/><em>that moves work forward.</em></h2><p>Bring us the challenge. We’ll help turn it into a clear technical plan, a practical scope and a product built for real use.</p><div><a className="zx-button zx-button-light" href={CAL_URL} target="_blank" rel="noreferrer">SCHEDULE A BRIEFING <ArrowUpRight size={16}/></a><a className="zx-button zx-button-outline" href="/contact">CONTACT THE TEAM <ArrowUpRight size={16}/></a></div></section>
- </main></Shell>;
+
+function ScrollExperience() {
+  const canvasRef = useRef<HTMLCanvasElement>(null);
+  const rootRef = useRef<HTMLDivElement>(null);
+  const [ready, setReady] = useState(false);
+  const [failed, setFailed] = useState(false);
+
+  useEffect(() => {
+    let disposed = false;
+    let raf = 0;
+    let renderer: any;
+    let lenis: any;
+    let gsap: any;
+    let ScrollTrigger: any;
+    let scenes: any[] = [];
+    let targets: any[] = [];
+    let camera: any;
+    let compositeMaterial: any;
+    let compositeScene: any;
+    let compositeCamera: any;
+    let resizeHandler: (() => void) | undefined;
+    let scrollY = 0;
+    let lastTime = 0;
+    let heights: number[] = [];
+    let starts: number[] = [];
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const mobile = window.matchMedia("(max-width: 743px)").matches;
+
+    const init = async () => {
+      try {
+        const threeName = "three", gsapName = "gsap", triggerName = "gsap/ScrollTrigger", lenisName = "lenis";
+        const [THREE, gm, tm, lm] = await Promise.all([
+          import(/* @vite-ignore */ threeName), import(/* @vite-ignore */ gsapName),
+          import(/* @vite-ignore */ triggerName), import(/* @vite-ignore */ lenisName),
+        ]);
+        if (disposed || !canvasRef.current || !rootRef.current) return;
+        gsap = gm.gsap || gm.default?.gsap || gm.default;
+        ScrollTrigger = tm.ScrollTrigger || tm.default?.ScrollTrigger || tm.default;
+        const Lenis = lm.default || lm.Lenis;
+        gsap.registerPlugin(ScrollTrigger);
+
+        renderer = new THREE.WebGLRenderer({ canvas: canvasRef.current, antialias: false, alpha: false, powerPreference: "high-performance" });
+        renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, mobile ? 1.25 : 1.5));
+        renderer.outputColorSpace = THREE.SRGBColorSpace;
+        renderer.toneMapping = THREE.NoToneMapping;
+        camera = new THREE.PerspectiveCamera(38, 1, 0.1, 1800);
+
+        const scene = (bg: number, fog: number, density: number) => {
+          const s = new THREE.Scene(); s.background = new THREE.Color(bg); s.fog = new THREE.FogExp2(fog, density);
+          s.add(new THREE.HemisphereLight(0xf4f4f8, 0x77737a, 1.7));
+          const key = new THREE.DirectionalLight(0xffffff, 2); key.position.set(-3, 7, 8); s.add(key);
+          const fill = new THREE.PointLight(0xd3d5db, 32, 55); fill.position.set(7, 2, -3); s.add(fill);
+          return s;
+        };
+        const particles = (count: number, radius: number, spread: number, size: number, opacity: number) => {
+          const values = new Float32Array(count * 3);
+          for (let i = 0; i < count; i++) {
+            const theta = Math.random() * Math.PI * 2, y = Math.random() * 2 - 1, r = radius * Math.sqrt(1 - y * y);
+            values.set([Math.cos(theta) * r, y * spread, Math.sin(theta) * r], i * 3);
+          }
+          const g = new THREE.BufferGeometry(); g.setAttribute("position", new THREE.BufferAttribute(values, 3));
+          return new THREE.Points(g, new THREE.PointsMaterial({ color: 0xd3d5db, size, transparent: true, opacity, sizeAttenuation: true, depthWrite: false, blending: THREE.AdditiveBlending }));
+        };
+        const wire = (radius: number, detail: number, color: number, opacity: number) => new THREE.Mesh(new THREE.IcosahedronGeometry(radius, detail), new THREE.MeshBasicMaterial({ color, wireframe: true, transparent: true, opacity }));
+
+        // 01 — connected records converging into a single operating picture.
+        const s1 = scene(0x1d1b1d, 0x55525a, 0.026), vortex = new THREE.Group(); s1.add(vortex);
+        const curve = new THREE.CatmullRomCurve3(Array.from({length:9},(_,i)=>{const a=i/9*Math.PI*2;return new THREE.Vector3(Math.cos(a)*4.8,Math.sin(a*2)*1.1,Math.sin(a)*3.8);}),true,"catmullrom",0.85);
+        vortex.add(new THREE.LineLoop(new THREE.BufferGeometry().setFromPoints(curve.getPoints(320)),new THREE.LineBasicMaterial({color:0x9a9ba7,transparent:true,opacity:.3})));
+        vortex.add(particles(mobile?650:1300,5.3,2.6,.035,.7));
+        const core=wire(1.15,2,0xd3d5db,.68); vortex.add(core);
+        [2.4,3.1,4.2].forEach((r,i)=>{const ring=new THREE.Mesh(new THREE.TorusGeometry(r,.008,8,180),new THREE.MeshBasicMaterial({color:0xd3d5db,transparent:true,opacity:.4-i*.08}));ring.rotation.set(.3+i*.4,.5+i*.3,0);vortex.add(ring);});
+        vortex.add(particles(mobile?600:1400,10,9,.024,.36));
+
+        // 02 — a connected data globe, with relationships and source nodes.
+        const s2=scene(0x201e22,0x201e22,.018), globe=new THREE.Group();s2.add(globe);
+        globe.add(new THREE.Mesh(new THREE.SphereGeometry(4,48,36),new THREE.MeshBasicMaterial({color:0x88858d,wireframe:true,transparent:true,opacity:.32})));
+        const nodePos: any[]=[]; const nodeCount=mobile?65:135;
+        for(let i=0;i<nodeCount;i++){const y=1-i/(nodeCount-1)*2,r=Math.sqrt(1-y*y),a=Math.PI*(3-Math.sqrt(5))*i,p=new THREE.Vector3(Math.cos(a)*r*4.04,y*4.04,Math.sin(a)*r*4.04);nodePos.push(p);const n=new THREE.Mesh(new THREE.SphereGeometry(i%11===0?.07:.032,8,8),new THREE.MeshBasicMaterial({color:i%11===0?0xeeeff2:0x9a9ba7}));n.position.copy(p);globe.add(n);}
+        const lines:number[]=[];for(let i=0;i<nodePos.length;i++)for(let j=i+1;j<Math.min(i+5,nodePos.length);j++)if(nodePos[i].distanceTo(nodePos[j])<2)lines.push(...nodePos[i].toArray(),...nodePos[j].toArray());
+        const lg=new THREE.BufferGeometry();lg.setAttribute("position",new THREE.Float32BufferAttribute(lines,3));globe.add(new THREE.LineSegments(lg,new THREE.LineBasicMaterial({color:0xa7a8b0,transparent:true,opacity:.25})));
+        const halo=new THREE.Mesh(new THREE.TorusGeometry(5.2,.008,8,220),new THREE.MeshBasicMaterial({color:0xd3d5db,transparent:true,opacity:.3}));halo.rotation.x=1.18;globe.add(halo);globe.add(particles(mobile?400:900,9,8,.02,.3));
+
+        // 03 — a layered analytical landscape and a lens over the detail.
+        const s3=scene(0x211f22,0x211f22,.012), terrain=new THREE.Group();s3.add(terrain);
+        const pg=new THREE.PlaneGeometry(42,42,100,100), pa=pg.attributes.position;
+        for(let i=0;i<pa.count;i++){const x=pa.getX(i),y=pa.getY(i);pa.setZ(i,Math.sin(x*.22)*.18+Math.cos(y*.19)*.16+Math.sin((x+y)*.08)*.12);}
+        pg.computeVertexNormals();const surface=new THREE.Mesh(pg,new THREE.MeshStandardMaterial({color:0x77747b,metalness:.4,roughness:.65,wireframe:true,transparent:true,opacity:.48,side:THREE.DoubleSide}));surface.rotation.x=-Math.PI/2.8;surface.position.y=-2.7;terrain.add(surface);
+        const crystals=new THREE.Group();terrain.add(crystals);
+        for(let i=0;i<(mobile?18:34);i++){const m=new THREE.Mesh(new THREE.OctahedronGeometry(.3+Math.random()*.9),new THREE.MeshStandardMaterial({color:0xd3d5db,metalness:.5,roughness:.28,transparent:true,opacity:.55,wireframe:i%3===0}));m.position.set((Math.random()-.5)*13,Math.random()*4-1.3,(Math.random()-.5)*12);m.rotation.set(Math.random(),Math.random(),Math.random());m.scale.setScalar(.55+Math.random()*1.15);crystals.add(m);}
+        const lens=new THREE.Mesh(new THREE.TorusGeometry(2.1,.018,10,160),new THREE.MeshBasicMaterial({color:0xeeeff2,transparent:true,opacity:.65}));lens.position.set(-3.5,1.2,2);terrain.add(lens);
+        const lens2=new THREE.Mesh(new THREE.TorusGeometry(1.85,.008,8,160),new THREE.MeshBasicMaterial({color:0x9a9ba7,transparent:true,opacity:.55}));lens2.position.copy(lens.position);terrain.add(lens2);
+        terrain.add(particles(mobile?600:1300,13,7,.02,.32));
+
+        // 04 — governed agentic workflows and human review.
+        const s4=scene(0x1d1b1d,0x1d1b1d,.016), flow=new THREE.Group();s4.add(flow);
+        const pts=[[-5,1.4,0],[-2.1,2.8,-1],[1.1,2.1,.4],[4.8,1,-.6],[-4.4,-2.2,-1],[-1.2,-1.3,.5],[2.1,-2.4,-.8],[5,-1.6,.8],[-.1,.3,2.1],[3.3,3.5,1.2],[-3.1,-3.5,1.4]];
+        const fLines:number[]=[];
+        pts.forEach((p,i)=>{const m=wire(i===8?.62:.3,1,i===8?0xd3d5db:0x9a9ba7,.75);m.position.set(p[0],p[1],p[2]);flow.add(m);if(i<pts.length-1)fLines.push(...p,...pts[i+1]);});
+        const fg=new THREE.BufferGeometry();fg.setAttribute("position",new THREE.Float32BufferAttribute(fLines,3));flow.add(new THREE.LineSegments(fg,new THREE.LineDashedMaterial({color:0xb5b5bd,dashSize:.12,gapSize:.16,transparent:true,opacity:.42})));
+        [3.2,4.4,5.7].forEach((r,i)=>{const ring=new THREE.Mesh(new THREE.TorusGeometry(r,.007,8,220),new THREE.MeshBasicMaterial({color:0xd3d5db,transparent:true,opacity:.18-i*.03}));ring.rotation.set(.3+i*.25,.4+i*.2,i*.18);flow.add(ring);});
+        flow.add(particles(mobile?750:1500,13,9,.024,.34));
+        scenes=[s1,s2,s3,s4];
+        targets=scenes.map(()=>new THREE.WebGLRenderTarget(2,2,{minFilter:THREE.LinearFilter,magFilter:THREE.LinearFilter,format:THREE.RGBAFormat,type:THREE.HalfFloatType}));
+        compositeScene=new THREE.Scene();compositeCamera=new THREE.OrthographicCamera(-1,1,1,-1,0,1);
+        compositeMaterial=new THREE.ShaderMaterial({
+          uniforms:{uFrom:{value:targets[0].texture},uTo:{value:targets[1].texture},uProgress:{value:0},uMode:{value:0},uAspect:{value:1},uTime:{value:0}},
+          vertexShader:"varying vec2 vUv; void main(){vUv=uv;gl_Position=vec4(position,1.0);}",
+          fragmentShader:"varying vec2 vUv;uniform sampler2D uFrom;uniform sampler2D uTo;uniform float uProgress;uniform float uMode;uniform float uAspect;uniform float uTime;vec2 rot(vec2 p,float a){float c=cos(a),s=sin(a);return mat2(c,-s,s,c)*p;}void main(){vec4 a=texture2D(uFrom,vUv);vec2 uv=vUv;float p=clamp(uProgress,0.0,1.0);float mask=0.0;if(uMode<0.5){float d=length((uv-0.5)*vec2(uAspect,1.0));float r=mix(-0.08,length(vec2(0.5*uAspect,0.5))+0.12,p);mask=1.0-smoothstep(r-0.035,r+0.035,d);}else if(uMode<1.5){vec2 q=rot(uv-0.5,0.23);mask=1.0-smoothstep(-0.008,0.008,q.y-(p-0.5));}else{vec2 o=vec2(0.25,0.52);vec2 d=uv-o;float dist=length(d*vec2(uAspect,1.0));float r=mix(0.0,length(vec2(uAspect,1.0)),p);float ripple=sin(dist*34.0-uTime*5.0)*0.006*(1.0-p);vec2 z=o+d*mix(0.56,1.0,p)+normalize(d+0.0001)*ripple;vec4 b=mix(texture2D(uTo,z),texture2D(uTo,uv),p);float lens=1.0-smoothstep(r-0.04,r+0.04,dist);gl_FragColor=mix(a,b,lens);return;}gl_FragColor=mix(a,texture2D(uTo,uv),mask);}",
+          depthWrite:false,depthTest:false,
+        });
+        compositeScene.add(new THREE.Mesh(new THREE.PlaneGeometry(2,2),compositeMaterial));
+
+        const resize=()=>{if(!canvasRef.current||!renderer)return;const w=canvasRef.current.clientWidth||innerWidth,h=canvasRef.current.clientHeight||innerHeight;renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix();targets.forEach(t=>t.setSize(Math.max(2,Math.floor(w*renderer.getPixelRatio())),Math.max(2,Math.floor(h*renderer.getPixelRatio()))));compositeMaterial.uniforms.uAspect.value=w/h;ScrollTrigger.refresh();};
+        resizeHandler=resize;window.addEventListener("resize",resize);resize();
+        const sections=Array.from(rootRef.current!.querySelectorAll<HTMLElement>("[data-experience-section]"));
+        heights=[3,7,6,10].map(n=>n*innerHeight);starts=[0,heights[0],heights[0]+heights[1],heights[0]+heights[1]+heights[2]];
+        sections.forEach((el,i)=>{ScrollTrigger.create({trigger:el,start:"top top",end:"bottom top",onUpdate:(self:any)=>{el.dataset.progress=self.progress.toFixed(4);}});const copy=el.querySelector(".zx-exp-copy-inner");if(copy&&!reduced)gsap.fromTo(copy,{y:34,autoAlpha:0},{y:0,autoAlpha:1,ease:"power3.out",scrollTrigger:{trigger:el,start:i===0?"top 65%":"top 72%",end:"top 20%",scrub:1.5}});});
+        if(!reduced&&Lenis){lenis=new Lenis({duration:2,easing:(t:number)=>1-Math.pow(1-t,3),smoothWheel:true});lenis.on("scroll",(e:any)=>{scrollY=e.scroll;ScrollTrigger.update();});const ticker=(t:number)=>lenis?.raf(t*1000);gsap.ticker.add(ticker);gsap.ticker.lagSmoothing(0);window.addEventListener("pagehide",()=>lenis?.destroy(),{once:true});}
+        else window.addEventListener("scroll",()=>{scrollY=window.scrollY;},{passive:true});
+        setReady(true);
+        const renderTo=(sc:any,target:any)=>{renderer.setRenderTarget(target);renderer.clear();renderer.render(sc,camera);};
+        const draw=(time:number)=>{
+          if(disposed)return;const dt=Math.min(.05,Math.max(0,(time-lastTime)/1000||.016));lastTime=time;if(lenis)scrollY=lenis.scroll;
+          const y=Math.max(0,scrollY),vh=innerHeight,total=heights.reduce((a,b)=>a+b,0),cy=Math.min(y,total-vh);
+          let idx=0;for(let i=0;i<starts.length;i++)if(cy>=starts[i])idx=i;
+          const p=Math.min(1,Math.max(0,(cy-starts[idx])/Math.max(1,heights[idx]))),t=time*.001;
+          vortex.rotation.y=t*.035+p*.28;vortex.rotation.x=Math.sin(t*.11)*.06;core.rotation.set(t*.08,t*.12,t*.04);
+          globe.rotation.y=t*.035+p*.25;globe.rotation.x=Math.sin(t*.13)*.06;
+          crystals.rotation.y=t*.018;crystals.children.forEach((m:any,i:number)=>{m.rotation.y+=dt*(i%2?.08:-.06);});lens.rotation.z=t*.09;lens2.rotation.z=-t*.06;
+          flow.rotation.y=t*.025;flow.children.forEach((m:any,i:number)=>{if(m.rotation)m.rotation.y=t*(.08+i*.003);});
+          const settings=[{x:0,y:-.15+p*.45,z:17-p*1.7,ty:0},{x:0,y:-.2+p*.3,z:16.8-p*1.2,ty:0},{x:-.2+p*.8,y:2.5-p*4.2,z:18-p*3,ty:-.2},{x:0,y:-.3-p,z:17-p*2.5,ty:0}];
+          const boundary=starts[idx+1],windowSize=vh*.16;let from=idx,to=idx,blend=0,mode=0;
+          if(idx<3&&boundary!==undefined&&cy>boundary-windowSize&&cy<boundary+windowSize){from=idx;to=idx+1;blend=(cy-(boundary-windowSize))/(windowSize*2);mode=idx;const a=settings[from],b=settings[to];camera.position.set(THREE.MathUtils.lerp(a.x,b.x,blend),THREE.MathUtils.lerp(a.y,b.y,blend),THREE.MathUtils.lerp(a.z,b.z,blend));camera.lookAt(0,THREE.MathUtils.lerp(a.ty,b.ty,blend),0);camera.updateProjectionMatrix();renderTo(scenes[from],targets[0]);renderTo(scenes[to],targets[1]);renderer.setRenderTarget(null);compositeMaterial.uniforms.uFrom.value=targets[0].texture;compositeMaterial.uniforms.uTo.value=targets[1].texture;compositeMaterial.uniforms.uProgress.value=blend;compositeMaterial.uniforms.uMode.value=mode;compositeMaterial.uniforms.uTime.value=t;renderer.clear();renderer.render(compositeScene,compositeCamera);}
+          else{const a=settings[idx];camera.position.set(a.x,a.y,a.z);camera.lookAt(0,a.ty,0);camera.updateProjectionMatrix();renderer.setRenderTarget(null);renderer.render(scenes[idx],camera);}
+          raf=requestAnimationFrame(draw);
+        };
+        raf=requestAnimationFrame(draw);
+      } catch(error) { console.error("ZehanX 3D experience initialisation failed:",error); if(!disposed){setFailed(true);setReady(true);} }
+    };
+    void init();
+    return ()=>{disposed=true;cancelAnimationFrame(raf);if(resizeHandler)window.removeEventListener("resize",resizeHandler);lenis?.destroy();if(ScrollTrigger)ScrollTrigger.getAll().forEach((t:any)=>t.kill());targets.forEach(t=>t.dispose());renderer?.dispose();};
+  },[]);
+
+  const chapters=[
+    {id:"systems",label:"THE SYSTEM",kicker:"ZEHANX TECH / SYSTEMS DIVISION",title:<>Complex systems.<br/><em>Clear decisions.</em></>,body:"We engineer the software, data foundations and intelligent workflows that help organisations understand their operations and move with confidence.",align:"center"},
+    {id:"platforms",label:"THE NETWORK",kicker:"01 / CONNECTED INTELLIGENCE",title:<>One operating picture.<br/><em>Many connected systems.</em></>,body:"Bring approved data, business applications and operational signals into a governed environment—where relationships become visible and context stays close.",align:"left"},
+    {id:"context",label:"THE DETAIL",kicker:"02 / DATA WITH PROVENANCE",title:<>Every signal<br/><em>has a source.</em></>,body:"Explore the detail behind the dashboard. Keep lineage, quality, permissions and human review part of the same workflow.",align:"right"},
+    {id:"execution",label:"THE OUTCOME",kicker:"03 / FROM CONTEXT TO ACTION",title:<>Built to understand.<br/><em>Engineered to act.</em></>,body:"From data pipelines and decision workspaces to governed agents and commercial software, build the systems that move work forward.",align:"center"},
+  ];
+  return <div ref={rootRef} className="zx-scroll-experience">
+    <canvas ref={canvasRef} className="zx-experience-canvas" aria-label="Animated three-dimensional visualisation of connected data systems"/>
+    {!ready&&<div className="zx-experience-loader"><div className="zx-loader-ring"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="48"/><circle className="zx-loader-arc" cx="50" cy="50" r="48"/></svg><span>LOADING</span></div><p>INITIALISING SYSTEMS EXPERIENCE</p></div>}
+    {failed&&<div className="zx-experience-fallback" aria-hidden="true"/>}
+    <div className="zx-experience-frame"><div className="zx-experience-hairline"/><nav className="zx-experience-side-nav" aria-label="Experience sections">{chapters.map((c,i)=><a key={c.id} href={"#"+c.id}><span>0{i+1}</span>{c.label}</a>)}</nav><div className="zx-experience-coordinate">31°31' N<br/>74°21' E<br/><span>ZEHANX / GLOBAL</span></div></div>
+    {chapters.map((c,i)=><section key={c.id} id={c.id} data-experience-section className={"zx-exp-section zx-exp-align-"+c.align}><div className="zx-exp-copy"><div className="zx-exp-copy-inner"><span className="zx-exp-kicker">{c.kicker}</span><h1>{c.title}</h1><p>{c.body}</p>
+      {i===0&&<div className="zx-exp-actions"><a className="zx-exp-pill zx-exp-pill-fill" href="/platforms">EXPLORE OUR SYSTEMS <ArrowUpRight size={14}/></a><a className="zx-exp-pill" href={CAL_URL} target="_blank" rel="noreferrer">SCHEDULE A BRIEFING <ArrowUpRight size={14}/></a></div>}
+      {i===1&&<a className="zx-exp-pill" href="/platforms">DISCOVER THE PLATFORMS <ArrowUpRight size={14}/></a>}
+      {i===2&&<a className="zx-exp-pill" href="/approach">HOW WE ENGINEER <ArrowUpRight size={14}/></a>}
+      {i===3&&<div className="zx-exp-actions"><a className="zx-exp-pill zx-exp-pill-fill" href="/request-demo">REQUEST A DEMO <ArrowUpRight size={14}/></a><a className="zx-exp-pill" href="/contact">CONTACT ZEHANX <ArrowUpRight size={14}/></a></div>}
+    </div></div></section>)}
+    <div className="zx-exp-magnifier" aria-hidden="true"><svg viewBox="0 0 300 300"><circle cx="150" cy="150" r="149"/><circle className="zx-exp-magnifier-inner" cx="150" cy="150" r="138"/><path d="M150 132v-14m0 50v14m-18-32h-14m50 0h14"/></svg><span>DATA DETAIL<br/><small>PROVENANCE / TRACEABILITY</small></span></div>
+    <div className="zx-exp-scroll-indicator"><span>SCROLL TO EXPLORE</span><i/></div>
+    <div className="zx-exp-progress"><span>01</span><i/><span>04</span></div>
+  </div>;
 }
+
+export function HomePage(){ return <Shell><ScrollExperience/></Shell>; }
 
 export function PlatformsPage(){return <Shell><main className="zx-inner-page"><div className="zx-inner-hero"><Kicker>ZEHANX TECH / PLATFORMS</Kicker><h1>Connected systems.<br/><em>Distinct capabilities.</em></h1><p>A suite of software systems for data foundations, operational awareness, decision support, analytics and governed automation.</p></div><div className="zx-inner-grid">{PLATFORMS.map(p=><ProductCard key={p.slug} item={p}/>)}</div><div className="zx-inner-note"><ShieldCheck/> Each platform can be delivered independently or integrated into an existing enterprise environment.</div></main></Shell>;}
 
