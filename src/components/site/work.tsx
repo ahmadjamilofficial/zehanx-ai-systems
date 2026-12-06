@@ -4,27 +4,9 @@ import workLlm from "@/assets/work-llm.jpg";
 import workEnterprise from "@/assets/work-enterprise.jpg";
 
 const PROJECTS = [
-  {
-    img: workEnterprise,
-    alt: "DATAFORGE dataset engineering platform visualization showing data pipelines, annotation workflows, and quality control systems for ML data infrastructure",
-    tag: "ML DATA SOLUTIONS",
-    title: "DATAFORGE — Dataset Engineering Platform",
-    desc: "Automated data cleaning, annotation pipelines, and synthetic data generation that transform raw operational data into training-ready datasets — with quality controls and versioning built in.",
-  },
-  {
-    img: workLlm,
-    alt: "CORTEX-D production model pipeline visualization showing model development, benchmarking, performance optimization, and evaluation workflows",
-    tag: "MODEL DEVELOPMENT",
-    title: "CORTEX-D — Production Model Pipeline",
-    desc: "End-to-end model development from classical ML to deep learning — featuring automated benchmarking, performance optimization, and evaluation against production standards before deployment.",
-  },
-  {
-    img: workAgents,
-    alt: "AXON enterprise AI integration visualization showing production AI systems, document processing, decision support, and predictive analytics in enterprise infrastructure",
-    tag: "APPLIED AI SYSTEMS",
-    title: "AXON — Enterprise AI Integration",
-    desc: "Production AI systems integrated into existing enterprise infrastructure — from document processing and decision support to predictive analytics, deployed with monitoring and continuous improvement.",
-  },
+  { img: workEnterprise, alt: "Data infrastructure and connected database workflow visualisation", tag: "DATA FOUNDATIONS", title: "Connected Data Environments", desc: "Database architecture, API integrations, data modelling and quality controls that create a dependable foundation for applications, analytics and AI-assisted workflows." },
+  { img: workLlm, alt: "Operational dashboard and decision intelligence visualisation", tag: "OPERATIONAL INTELLIGENCE", title: "Decision & Analytics Workspaces", desc: "Operational dashboards, maps, timelines and analytical views that connect records and events to the context teams need for informed decisions." },
+  { img: workAgents, alt: "Governed agentic workflow and human approval visualisation", tag: "AGENTIC SYSTEMS", title: "Governed Workflow Automation", desc: "AI-assisted workflows that retrieve approved context, prepare structured outputs, use permitted tools and hand decisions to people through traceable approval steps." },
 ];
 
 export function Work() {
@@ -36,7 +18,7 @@ export function Work() {
     >
       <Reveal>
         <p className="font-pixel text-sm uppercase tracking-widest text-muted-foreground">
-          04 / Work
+          05 / Work
         </p>
         <h2 id="work-heading" className="mt-6 text-3xl font-medium uppercase tracking-wide md:text-5xl">
           SELECTED <span className="font-pixel text-[1.15em]">BUILDS</span>
@@ -95,10 +77,10 @@ export function Industries() {
     >
       <Reveal>
         <p className="font-pixel text-sm uppercase tracking-widest text-muted-foreground">
-          05 / Industries
+          06 / Industries
         </p>
         <h2 id="industries-heading" className="mt-6 text-3xl font-medium uppercase tracking-wide md:text-5xl">
-          WHERE IT <span className="font-pixel text-[1.15em]">WORKS</span>
+          WHERE SYSTEMS <span className="font-pixel text-[1.15em]">OPERATE</span>
         </h2>
       </Reveal>
       <div className="mt-12 grid grid-cols-1 gap-px bg-line sm:grid-cols-2 lg:grid-cols-4">
@@ -117,7 +99,7 @@ export function Industries() {
       </div>
       <Reveal delay={120}>
         <p className="mt-8 text-sm text-muted-foreground">
-          Don&apos;t see your industry? Every model is trained on your domain —{" "}
+          Need a system shaped around a different operating environment? We scope each engagement around your domain —{" "}
           <a
             href="#contact"
             className="text-accent transition-colors hover:text-accent/80"
