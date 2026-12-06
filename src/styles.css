@@ -14,9 +14,9 @@
 }
 :root {
   --background: #000000; --foreground: #ffffff; --card: #080808; --primary: #ffffff;
-  --muted: #353236; --muted-foreground: #a5a3aa; --border: rgba(238,239,242,.16);
-  --ink: #ffffff; --silver: #ffffff; --cool: #9a9ba7; --warm: #777176; --dark: #000000;
-  --line: rgba(238,239,242,.16); --content: 1440px;
+  --muted: #111111; --muted-foreground: #b8b8b8; --border: rgba(255,255,255,.2);
+  --ink: #ffffff; --silver: #ffffff; --cool: #bdbdbd; --warm: #777777; --dark: #000000;
+  --line: rgba(255,255,255,.2); --content: 1440px;
 }
 *{box-sizing:border-box;border-color:var(--line)}
 html{scroll-behavior:smooth;scroll-padding-top:90px;background:var(--dark)}
