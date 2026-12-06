@@ -1,4 +1,4 @@
-@import url("https://fonts.googleapis.com/css2?family=Exo+2:wght@300;400;500;600;700&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Exo+2:wght@300;400;500&display=swap");
 @import "tailwindcss" source(none);
 @source "../src";
 @import "tw-animate-css";
@@ -13,10 +13,10 @@
   --color-border: var(--border); --font-sans: "Exo 2", ui-sans-serif, system-ui, sans-serif;
 }
 :root {
-  --background: #1f1d1f; --foreground: #eeeff2; --card: #262427; --primary: #eeeff2;
-  --muted: #353236; --muted-foreground: #a5a3aa; --border: rgba(238,239,242,.16);
-  --ink: #eeeff2; --silver: #d3d5db; --cool: #9a9ba7; --warm: #777176; --dark: #1f1d1f;
-  --line: rgba(238,239,242,.16); --content: 1440px;
+  --background: #000000; --foreground: #ffffff; --card: #080808; --primary: #ffffff;
+  --muted: #111111; --muted-foreground: #b8b8b8; --border: rgba(255,255,255,.2);
+  --ink: #ffffff; --silver: #ffffff; --cool: #bdbdbd; --warm: #777777; --dark: #000000;
+  --line: rgba(255,255,255,.2); --content: 1440px;
 }
 *{box-sizing:border-box;border-color:var(--line)}
 html{scroll-behavior:smooth;scroll-padding-top:90px;background:var(--dark)}
