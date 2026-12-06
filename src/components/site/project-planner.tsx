@@ -69,7 +69,7 @@ const BUDGETS = ["Under $750", "Under $1500", "Under $2,500", "$2,500–$5,000",
 function ChoiceCard({ selected, title, description, onClick }: { selected: boolean; title: string; description?: string; onClick: () => void }) {
   return (
     <button type="button" onClick={onClick} aria-pressed={selected} className={`group flex w-full items-start gap-2.5 border p-2.5 text-left transition-colors sm:gap-4 sm:p-5 ${selected ? "border-accent bg-accent/10" : "border-line bg-card hover:border-foreground/30"}`}>
-      <span className={`mt-0.5 flex h-4 w-4 shrink-0 items-center justify-center border sm:h-5 sm:w-5 ${selected ? "border-accent bg-accent text-white" : "border-foreground/30"}`}>{selected && <Check size={13} />}</span>
+      <span className={`mt-0.5 flex h-4 w-4 shrink-0 items-center justify-center border sm:h-5 sm:w-5 ${selected ? "border-white bg-white text-black" : "border-foreground/30"}`}>{selected && <Check size={13} />}</span>
       <span className="min-w-0">
         <span className="block text-xs font-medium sm:text-sm">{title}</span>
         {description && <span className="mt-1 block text-[10px] leading-snug text-muted-foreground sm:text-xs sm:leading-relaxed">{description}</span>}
@@ -153,7 +153,7 @@ export function ProjectPlanner() {
                 <div className="mt-10 hidden space-y-4 lg:block">
                   {STEPS.map((item, index) => (
                     <div key={item.label} className="flex items-center gap-3">
-                      <span className={`flex h-7 w-7 items-center justify-center border font-pixel text-[10px] ${index === step ? "border-accent bg-accent text-white" : index < step ? "border-foreground/30 text-foreground" : "border-line text-muted-foreground"}`}>{index < step ? <Check size={12} /> : String(index + 1).padStart(2, "0")}</span>
+                      <span className={`flex h-7 w-7 items-center justify-center border font-pixel text-[10px] ${index === step ? "border-white bg-white text-black" : index < step ? "border-foreground/30 text-foreground" : "border-line text-muted-foreground"}`}>{index < step ? <Check size={12} /> : String(index + 1).padStart(2, "0")}</span>
                       <span className={`font-pixel text-[10px] tracking-widest ${index === step ? "text-foreground" : "text-muted-foreground"}`}>{item.label}</span>
                     </div>
                   ))}
