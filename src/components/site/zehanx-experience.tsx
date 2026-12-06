@@ -91,6 +91,7 @@ function ScrollExperience() {
   useEffect(() => {
     let disposed = false;
     let raf = 0;
+    let tickerCallback: any;
     let renderer: any;
     let lenis: any;
     let gsap: any;
@@ -102,7 +103,7 @@ function ScrollExperience() {
     let compositeScene: any;
     let compositeCamera: any;
     let resizeHandler: (() => void) | undefined;
-    let scrollY = 0;
+    let scrollY = window.scrollY;
     let lastTime = 0;
     let heights: number[] = [];
     let starts: number[] = [];
@@ -189,7 +190,7 @@ function ScrollExperience() {
         compositeMaterial=new THREE.ShaderMaterial({
           uniforms:{uFrom:{value:targets[0].texture},uTo:{value:targets[1].texture},uProgress:{value:0},uMode:{value:0},uAspect:{value:1},uTime:{value:0}},
           vertexShader:"varying vec2 vUv; void main(){vUv=uv;gl_Position=vec4(position,1.0);}",
-          fragmentShader:"varying vec2 vUv;uniform sampler2D uFrom;uniform sampler2D uTo;uniform float uProgress;uniform float uMode;uniform float uAspect;uniform float uTime;vec2 rot(vec2 p,float a){float c=cos(a),s=sin(a);return mat2(c,-s,s,c)*p;}void main(){vec4 a=texture2D(uFrom,vUv);vec2 uv=vUv;float p=clamp(uProgress,0.0,1.0);float mask=0.0;if(uMode<0.5){float d=length((uv-0.5)*vec2(uAspect,1.0));float r=mix(-0.08,length(vec2(0.5*uAspect,0.5))+0.12,p);mask=1.0-smoothstep(r-0.035,r+0.035,d);}else if(uMode<1.5){vec2 q=rot(uv-0.5,0.23);mask=1.0-smoothstep(-0.008,0.008,q.y-(p-0.5));}else{vec2 o=vec2(0.25,0.52);vec2 d=uv-o;float dist=length(d*vec2(uAspect,1.0));float r=mix(0.0,length(vec2(uAspect,1.0)),p);float ripple=sin(dist*34.0-uTime*5.0)*0.006*(1.0-p);vec2 z=o+d*mix(0.56,1.0,p)+normalize(d+0.0001)*ripple;vec4 b=mix(texture2D(uTo,z),texture2D(uTo,uv),p);float lens=1.0-smoothstep(r-0.04,r+0.04,dist);gl_FragColor=mix(a,b,lens);return;}gl_FragColor=mix(a,texture2D(uTo,uv),mask);}",
+          fragmentShader:"varying vec2 vUv;uniform sampler2D uFrom;uniform sampler2D uTo;uniform float uProgress;uniform float uMode;uniform float uAspect;uniform float uTime;vec2 rot(vec2 p,float a){float c=cos(a),s=sin(a);return mat2(c,-s,s,c)*p;}void main(){vec4 a=texture2D(uFrom,vUv);vec2 uv=vUv;float p=clamp(uProgress,0.0,1.0);float mask=0.0;if(uMode<0.5){float d=length((uv-0.5)*vec2(uAspect,1.0));float r=mix(-0.08,length(vec2(0.5*uAspect,0.5))+0.12,p);mask=1.0-smoothstep(r-0.035,r+0.035,d);}else if(uMode<1.5){vec2 q=rot(uv-0.5,0.23);mask=1.0-smoothstep(-0.008,0.008,q.y-(p-0.5));}else{vec2 o=vec2(0.25,0.52);vec2 d=uv-o;float dist=length(d*vec2(uAspect,1.0));float r=mix(0.0,length(vec2(uAspect,1.0)),p);float ripple=sin(dist*34.0-uTime*5.0)*0.006*(1.0-p);vec2 z=o+d*mix(0.56,1.0,p)+normalize(d+vec2(0.0001))*ripple;vec4 b=mix(texture2D(uTo,z),texture2D(uTo,uv),p);float lens=1.0-smoothstep(r-0.04,r+0.04,dist);gl_FragColor=mix(a,b,lens);return;}gl_FragColor=mix(a,texture2D(uTo,uv),mask);}",
           depthWrite:false,depthTest:false,
         });
         compositeScene.add(new THREE.Mesh(new THREE.PlaneGeometry(2,2),compositeMaterial));
@@ -199,7 +200,7 @@ function ScrollExperience() {
         const sections=Array.from(rootRef.current!.querySelectorAll<HTMLElement>("[data-experience-section]"));
         heights=[3,7,6,10].map(n=>n*innerHeight);starts=[0,heights[0],heights[0]+heights[1],heights[0]+heights[1]+heights[2]];
         sections.forEach((el,i)=>{ScrollTrigger.create({trigger:el,start:"top top",end:"bottom top",onUpdate:(self:any)=>{el.dataset.progress=self.progress.toFixed(4);}});const copy=el.querySelector(".zx-exp-copy-inner");if(copy&&!reduced)gsap.fromTo(copy,{y:34,autoAlpha:0},{y:0,autoAlpha:1,ease:"power3.out",scrollTrigger:{trigger:el,start:i===0?"top 65%":"top 72%",end:"top 20%",scrub:1.5}});});
-        if(!reduced&&Lenis){lenis=new Lenis({duration:2,easing:(t:number)=>1-Math.pow(1-t,3),smoothWheel:true});lenis.on("scroll",(e:any)=>{scrollY=e.scroll;ScrollTrigger.update();});const ticker=(t:number)=>lenis?.raf(t*1000);gsap.ticker.add(ticker);gsap.ticker.lagSmoothing(0);window.addEventListener("pagehide",()=>lenis?.destroy(),{once:true});}
+        if(!reduced&&Lenis){lenis=new Lenis({duration:2,easing:(t:number)=>1-Math.pow(1-t,3),smoothWheel:true});lenis.on("scroll",(e:any)=>{scrollY=e.scroll;ScrollTrigger.update();});const ticker=(t:number)=>lenis?.raf(t*1000);tickerCallback=ticker;gsap.ticker.add(tickerCallback);gsap.ticker.lagSmoothing(0);window.addEventListener("pagehide",()=>lenis?.destroy(),{once:true});}
         else window.addEventListener("scroll",()=>{scrollY=window.scrollY;},{passive:true});
         setReady(true);
         const renderTo=(sc:any,target:any)=>{renderer.setRenderTarget(target);renderer.clear();renderer.render(sc,camera);};
@@ -213,8 +214,9 @@ function ScrollExperience() {
           crystals.rotation.y=t*.018;crystals.children.forEach((m:any,i:number)=>{m.rotation.y+=dt*(i%2?.08:-.06);});lens.rotation.z=t*.09;lens2.rotation.z=-t*.06;
           flow.rotation.y=t*.025;flow.children.forEach((m:any,i:number)=>{if(m.rotation)m.rotation.y=t*(.08+i*.003);});
           const settings=[{x:0,y:-.15+p*.45,z:17-p*1.7,ty:0},{x:0,y:-.2+p*.3,z:16.8-p*1.2,ty:0},{x:-.2+p*.8,y:2.5-p*4.2,z:18-p*3,ty:-.2},{x:0,y:-.3-p,z:17-p*2.5,ty:0}];
-          const boundary=starts[idx+1],windowSize=vh*.16;let from=idx,to=idx,blend=0,mode=0;
-          if(idx<3&&boundary!==undefined&&cy>boundary-windowSize&&cy<boundary+windowSize){from=idx;to=idx+1;blend=(cy-(boundary-windowSize))/(windowSize*2);mode=idx;const a=settings[from],b=settings[to];camera.position.set(THREE.MathUtils.lerp(a.x,b.x,blend),THREE.MathUtils.lerp(a.y,b.y,blend),THREE.MathUtils.lerp(a.z,b.z,blend));camera.lookAt(0,THREE.MathUtils.lerp(a.ty,b.ty,blend),0);camera.updateProjectionMatrix();renderTo(scenes[from],targets[0]);renderTo(scenes[to],targets[1]);renderer.setRenderTarget(null);compositeMaterial.uniforms.uFrom.value=targets[0].texture;compositeMaterial.uniforms.uTo.value=targets[1].texture;compositeMaterial.uniforms.uProgress.value=blend;compositeMaterial.uniforms.uMode.value=mode;compositeMaterial.uniforms.uTime.value=t;renderer.clear();renderer.render(compositeScene,compositeCamera);}
+          const windowSize=vh*.16;let from=-1,to=-1,blend=0,mode=0;
+          for(let boundaryIndex=0;boundaryIndex<3;boundaryIndex++){const boundary=starts[boundaryIndex+1];if(cy>boundary-windowSize&&cy<boundary+windowSize){from=boundaryIndex;to=boundaryIndex+1;blend=(cy-(boundary-windowSize))/(windowSize*2);mode=boundaryIndex;break;}}
+          if(from>=0){const a=settings[from],b=settings[to];camera.position.set(THREE.MathUtils.lerp(a.x,b.x,blend),THREE.MathUtils.lerp(a.y,b.y,blend),THREE.MathUtils.lerp(a.z,b.z,blend));camera.lookAt(0,THREE.MathUtils.lerp(a.ty,b.ty,blend),0);camera.updateProjectionMatrix();renderTo(scenes[from],targets[0]);renderTo(scenes[to],targets[1]);renderer.setRenderTarget(null);compositeMaterial.uniforms.uFrom.value=targets[0].texture;compositeMaterial.uniforms.uTo.value=targets[1].texture;compositeMaterial.uniforms.uProgress.value=blend;compositeMaterial.uniforms.uMode.value=mode;compositeMaterial.uniforms.uTime.value=t;renderer.clear();renderer.render(compositeScene,compositeCamera);}
           else{const a=settings[idx];camera.position.set(a.x,a.y,a.z);camera.lookAt(0,a.ty,0);camera.updateProjectionMatrix();renderer.setRenderTarget(null);renderer.render(scenes[idx],camera);}
           raf=requestAnimationFrame(draw);
         };
@@ -222,7 +224,7 @@ function ScrollExperience() {
       } catch(error) { console.error("ZehanX 3D experience initialisation failed:",error); if(!disposed){setFailed(true);setReady(true);} }
     };
     void init();
-    return ()=>{disposed=true;cancelAnimationFrame(raf);if(resizeHandler)window.removeEventListener("resize",resizeHandler);lenis?.destroy();if(ScrollTrigger)ScrollTrigger.getAll().forEach((t:any)=>t.kill());targets.forEach(t=>t.dispose());renderer?.dispose();};
+    return ()=>{disposed=true;cancelAnimationFrame(raf);if(resizeHandler)window.removeEventListener("resize",resizeHandler);if(gsap&&tickerCallback)gsap.ticker.remove(tickerCallback);lenis?.destroy();if(ScrollTrigger)ScrollTrigger.getAll().forEach((t:any)=>t.kill());targets.forEach(t=>t.dispose());renderer?.dispose();};
   },[]);
 
   const chapters=[
