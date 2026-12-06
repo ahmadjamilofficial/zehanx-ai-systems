@@ -1,172 +1,63 @@
-import { useEffect } from "react";
 import { createFileRoute } from "@tanstack/react-router";
-import { Navbar } from "@/components/site/navbar";
-import { Hero } from "@/components/site/hero";
-import { ExitPrompt } from "@/components/site/exit-prompt";
-import { About, Marquee } from "@/components/site/about";
-import { Process, Services } from "@/components/site/services";
-import { Industries, Work } from "@/components/site/work";
-import { Contact, Footer } from "@/components/site/contact";
-import { EMAIL, CAL_URL, WHATSAPP_URL, X_URL } from "@/lib/site";
-import { useSmoothScroll } from "@/hooks/use-smooth-scroll";
-import { attachSoundTriggers } from "@/lib/sounds";
+import { HomePage } from "@/components/site/zehanx-experience";
 
-const SITE_TITLE = "ZehanX Tech — Software, Systems & AI Development";
-const SITE_DESCRIPTION =
-  "ZehanX Tech designs and builds custom software, business systems, websites and AI-powered products from idea to production.";
-
-const SITE_KEYWORDS = [
-  "software development company Pakistan",
-  "custom software development",
-  "website development company",
-  "business automation software",
-  "WhatsApp automation for business",
-  "AI development company",
-  "machine learning company Pakistan",
-  "data engineering and dataset services",
-];
+const TITLE = "ZehanX Tech — Operational Intelligence, Data Systems & Software";
+const DESCRIPTION = "ZehanX Tech engineers enterprise software, data foundations, operational dashboards, agentic systems and custom commercial applications.";
 
 export const Route = createFileRoute("/")({
-  component: Index,
+  component: HomePage,
   head: () => ({
     meta: [
-      { title: SITE_TITLE },
-      { name: "description", content: SITE_DESCRIPTION },
-      { name: "keywords", content: SITE_KEYWORDS.join(", ") },
-      { property: "og:title", content: SITE_TITLE },
-      { property: "og:description", content: SITE_DESCRIPTION },
-      { property: "og:url", content: "https://zehanxtech.vercel.app" },
+      { title: TITLE },
+      { name: "description", content: DESCRIPTION },
+      { name: "keywords", content: "enterprise software, operational intelligence, data engineering, data pipelines, dashboards, agentic systems, machine learning, custom software, Pakistan" },
+      { name: "robots", content: "index, follow, max-image-preview:large" },
       { property: "og:type", content: "website" },
+      { property: "og:site_name", content: "ZehanX Tech" },
+      { property: "og:title", content: TITLE },
+      { property: "og:description", content: DESCRIPTION },
+      { property: "og:url", content: "https://zehanxtech.vercel.app" },
       { property: "og:image", content: "https://zehanxtech.vercel.app/og-image.jpg" },
-      { property: "og:image:width", content: "1200" },
-      { property: "og:image:height", content: "630" },
-      { property: "og:image:alt", content: "ZehanX Tech - Full-Stack ML Solutions Provider" },
       { name: "twitter:card", content: "summary_large_image" },
-      { name: "twitter:title", content: SITE_TITLE },
-      { name: "twitter:description", content: SITE_DESCRIPTION },
+      { name: "twitter:title", content: TITLE },
+      { name: "twitter:description", content: DESCRIPTION },
       { name: "twitter:image", content: "https://zehanxtech.vercel.app/og-image.jpg" },
-      { name: "twitter:image:alt", content: "ZehanX Tech - Full-Stack ML Solutions Provider" },
+      { name: "twitter:site", content: "@ZehanxTech" }
     ],
     links: [{ rel: "canonical", href: "https://zehanxtech.vercel.app" }],
-    scripts: [
-      {
-        type: "application/ld+json",
-        children: JSON.stringify({
-          "@context": "https://schema.org",
-          "@type": "Organization",
-          name: "ZehanX Tech",
-          alternateName: "ZehanX Technologies",
-          url: "https://zehanxtech.vercel.app",
-          slogan: "From complex data to production-ready intelligence",
-          description: SITE_DESCRIPTION,
-          email: EMAIL,
+    scripts: [{
+      type: "application/ld+json",
+      children: JSON.stringify({
+        "@context": "https://schema.org",
+        "@type": "Organization",
+        name: "ZehanX Tech",
+        alternateName: "ZehanX Technologies",
+        url: "https://zehanxtech.vercel.app",
+        description: DESCRIPTION,
+        email: "zehanxtech@gmail.com",
+        telephone: "+92-333-8188722",
+        sameAs: ["https://x.com/ZehanxTech"],
+        contactPoint: {
+          "@type": "ContactPoint",
+          contactType: "sales",
+          email: "zehanxtech@gmail.com",
           telephone: "+92-333-8188722",
-          areaServed: { "@type": "Country", name: "Pakistan" },
-          contactPoint: {
-            "@type": "ContactPoint",
-            telephone: "+92-333-8188722",
-            contactType: "sales",
-            email: EMAIL,
-            availableLanguage: ["English"],
-          },
-          knowsAbout: [
-            "Machine Learning",
-            "Data Infrastructure",
-            "Dataset Engineering",
-            "Data Annotation",
-            "Synthetic Data Generation",
-            "Model Development",
-            "Model Evaluation",
-            "Computer Vision",
-            "Natural Language Processing",
-            "Model Fine-Tuning",
-            "Performance Optimization",
-            "Applied AI Systems",
-            "AI Integration",
-            "MLOps",
-            "Model Deployment",
-            "Production ML",
-          ],
-          sameAs: [X_URL],
-          hasOfferCatalog: {
-            "@type": "OfferCatalog",
-            name: "ML Solutions Services",
-            itemListElement: [
-              {
-                "@type": "Offer",
-                itemOffered: {
-                  "@type": "Service",
-                  name: "ML Data Solutions",
-                  description: "Dataset engineering, data cleaning, annotation, synthetic data generation, and training-data pipelines",
-                },
-              },
-              {
-                "@type": "Offer",
-                itemOffered: {
-                  "@type": "Service",
-                  name: "Model Development & Evaluation",
-                  description: "Classical ML, deep learning, computer vision, NLP, model fine-tuning, benchmarking, and performance optimization",
-                },
-              },
-              {
-                "@type": "Offer",
-                itemOffered: {
-                  "@type": "Service",
-                  name: "Applied AI Systems",
-                  description: "Build, integrate, deploy, and maintain production AI systems that solve specific operational problems",
-                },
-              },
-              {
-                "@type": "Offer",
-                itemOffered: {
-                  "@type": "Service",
-                  name: "ML Consulting",
-                  description: "Enterprise ML consulting for data infrastructure, model development, and production deployment",
-                },
-              },
-            ],
-          },
-        }),
-      },
-      {
-        type: "application/ld+json",
-        children: JSON.stringify({
-          "@context": "https://schema.org",
-          "@type": "BreadcrumbList",
+          availableLanguage: ["English"]
+        },
+        hasOfferCatalog: {
+          "@type": "OfferCatalog",
+          name: "ZehanX Systems",
           itemListElement: [
-            {
-              "@type": "ListItem",
-              position: 1,
-              name: "Home",
-              item: "https://zehanxtech.vercel.app",
-            },
-          ],
-        }),
-      },
-    ],
-  }),
+            "Meridian — decision intelligence",
+            "Atlas — data foundations",
+            "Sentinel — authorised site and asset awareness",
+            "Signal — human-submitted report analysis",
+            "Axiom — governed agentic workflows",
+            "Relay — data pipelines",
+            "Prism — dashboards and data representation"
+          ].map((name) => ({ "@type": "Offer", itemOffered: { "@type": "Service", name } }))
+        }
+      })
+    }]
+  })
 });
-
-function Index() {
-  useSmoothScroll();
-
-  useEffect(() => attachSoundTriggers(), []);
-
-  return (
-    <div className="min-h-screen w-full bg-background text-foreground">
-      <Navbar />
-      <main>
-        <Hero />
-        <Marquee />
-        <About />
-        <Services />
-        <Process />
-        <Work />
-        <Industries />
-        <Contact />
-      </main>
-      <Footer />
-      <ExitPrompt />
-    </div>
-  );
-}

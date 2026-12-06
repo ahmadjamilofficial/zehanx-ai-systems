@@ -1,20 +1,32 @@
 # ZehanX Tech
 
-> ZehanX Tech designs and builds software, business systems, websites and AI-powered products from idea to production.
+> ZehanX Tech engineers enterprise software, data foundations, operational dashboards, agentic systems and custom commercial applications.
 
-## Services
-- Custom software and web applications
-- Business systems and workflow automation
-- Websites and e-commerce
-- AI and machine-learning systems
-- Data engineering and dataset services
-- ZehanX ML Platform
+## Platforms
+- Meridian — decision intelligence and operational workspaces
+- Atlas — data foundations, databases, integrations and governed pipelines
+- Sentinel — authorised facility, equipment and asset awareness
+- Signal — analyst workspace for authorised human-submitted reports and observations
+- Axiom — governed agentic workflows with human approval
+- Relay — ETL, ELT, API and database pipelines
+- Prism — dashboards, maps, analytics and data representation
+- Forge — custom business software, portals, websites and e-commerce
+
+## Capabilities
+- Custom software and commercial applications
+- Data engineering, data pipelines and database systems
+- Operational dashboards and data representation
+- Machine learning and model integration
+- Agentic systems and workflow automation
+- Authorised site and asset monitoring
+- Analyst workflows for transparent, human-submitted reports
 
 ## Delivery
-Projects are scoped with the client. Scope, deliverables, price, milestones and timeline are confirmed in a written proposal. The Idea Studio output is a preliminary AI-prepared draft, not a binding quote.
+Projects are scoped around requirements, users, data sources, integrations, privacy, access controls and acceptance criteria. Scope, deliverables, price, milestones and timeline are confirmed in a written proposal. Indicative commercial software starting ranges: smaller builds $100–$500; complex builds $800–$4,000; enterprise systems are scoped separately.
 
 ## Contact
 - Website: https://zehanxtech.vercel.app
 - Email: zehanxtech@gmail.com
-- WhatsApp (text): https://wa.me/923338188722
-- Book a call: https://cal.com/zehanx-technologies-official
+- WhatsApp (text only): https://wa.me/923338188722
+- X: https://x.com/ZehanxTech
+- Schedule a briefing: https://cal.com/zehanx-technologies-official

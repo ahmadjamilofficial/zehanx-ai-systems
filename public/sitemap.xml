@@ -1,27 +1,29 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://zehanxtech.vercel.app/</loc></url>
-  <url><loc>https://zehanxtech.vercel.app/pricing</loc></url>
-  <url><loc>https://zehanxtech.vercel.app/insights</loc></url>
-  <url><loc>https://zehanxtech.vercel.app/privacy</loc></url>
-  <url><loc>https://zehanxtech.vercel.app/terms</loc></url>
-  <url><loc>https://zehanxtech.vercel.app/security</loc></url>
-  <url><loc>https://zehanxtech.vercel.app/services/custom-software</loc></url>
-  <url><loc>https://zehanxtech.vercel.app/services/business-systems</loc></url>
-  <url><loc>https://zehanxtech.vercel.app/services/websites</loc></url>
-  <url><loc>https://zehanxtech.vercel.app/services/ai-ml</loc></url>
-  <url><loc>https://zehanxtech.vercel.app/services/data-engineering</loc></url>
-  <url><loc>https://zehanxtech.vercel.app/insights/business-ready-for-ai</loc></url>
-  <url><loc>https://zehanxtech.vercel.app/insights/whatsapp-automation-cost</loc></url>
-  <url><loc>https://zehanxtech.vercel.app/insights/website-vs-custom-software</loc></url>
+  <url><loc>https://zehanxtech.vercel.app/platforms</loc></url>
+  <url><loc>https://zehanxtech.vercel.app/industries</loc></url>
+  <url><loc>https://zehanxtech.vercel.app/approach</loc></url>
   <url><loc>https://zehanxtech.vercel.app/about</loc></url>
   <url><loc>https://zehanxtech.vercel.app/work</loc></url>
+  <url><loc>https://zehanxtech.vercel.app/pricing</loc></url>
+  <url><loc>https://zehanxtech.vercel.app/insights</loc></url>
   <url><loc>https://zehanxtech.vercel.app/contact</loc></url>
-  <url><loc>https://zehanxtech.vercel.app/plan-project</loc></url>
+  <url><loc>https://zehanxtech.vercel.app/services/meridian</loc></url>
+  <url><loc>https://zehanxtech.vercel.app/services/atlas</loc></url>
+  <url><loc>https://zehanxtech.vercel.app/services/sentinel</loc></url>
+  <url><loc>https://zehanxtech.vercel.app/services/signal</loc></url>
+  <url><loc>https://zehanxtech.vercel.app/services/axiom</loc></url>
+  <url><loc>https://zehanxtech.vercel.app/services/relay</loc></url>
+  <url><loc>https://zehanxtech.vercel.app/services/prism</loc></url>
+  <url><loc>https://zehanxtech.vercel.app/services/forge</loc></url>
   <url><loc>https://zehanxtech.vercel.app/industries/finance</loc></url>
+  <url><loc>https://zehanxtech.vercel.app/industries/logistics</loc></url>
+  <url><loc>https://zehanxtech.vercel.app/industries/manufacturing</loc></url>
   <url><loc>https://zehanxtech.vercel.app/industries/healthcare</loc></url>
   <url><loc>https://zehanxtech.vercel.app/industries/retail</loc></url>
-  <url><loc>https://zehanxtech.vercel.app/industries/manufacturing</loc></url>
-  <url><loc>https://zehanxtech.vercel.app/industries/logistics</loc></url>
-  <url><loc>https://zehanxtech.vercel.app/industries/education</loc></url>
+  <url><loc>https://zehanxtech.vercel.app/industries/public-services</loc></url>
+  <url><loc>https://zehanxtech.vercel.app/privacy</loc></url>
+  <url><loc>https://zehanxtech.vercel.app/security</loc></url>
+  <url><loc>https://zehanxtech.vercel.app/terms</loc></url>
 </urlset>
