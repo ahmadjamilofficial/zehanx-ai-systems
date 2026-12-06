@@ -12,7 +12,7 @@ import { useSmoothScroll } from "@/hooks/use-smooth-scroll";
 import { attachSoundTriggers } from "@/lib/sounds";
 
 const SITE_TITLE = "ZehanX Tech — Operational Intelligence, Data Systems & Software";
-const SITE_DESCRIPTION = "ZehanX Tech engineers operational intelligence, authorised site and asset awareness, human-insight analysis workspaces, data foundations, agentic systems, data pipelines, dashboards and commercial software.";
+const SITE_DESCRIPTION = "ZehanX Tech engineers operational intelligence, authorised site surveillance and asset awareness, human-intelligence analysis workspaces, data foundations, agentic systems, data pipelines, dashboards and commercial software.";
 
 export const Route = createFileRoute("/")({
   component: Index,
@@ -20,7 +20,7 @@ export const Route = createFileRoute("/")({
     meta: [
       { title: SITE_TITLE },
       { name: "description", content: SITE_DESCRIPTION },
-      { name: "keywords", content: "operational intelligence, authorised site awareness, asset monitoring software, human intelligence analysis workflows, data representation software, dashboards, databases, data engineering, data pipelines, agentic systems, custom software development, web applications, Pakistan" },
+      { name: "keywords", content: "operational intelligence, authorised site surveillance, asset monitoring software, human-intelligence analysis workflows, data representation software, dashboards, databases, data engineering, data pipelines, agentic systems, custom software development, web applications, Pakistan" },
       { name: "robots", content: "index, follow, max-image-preview:large" },
       { property: "og:title", content: SITE_TITLE },
       { property: "og:description", content: SITE_DESCRIPTION },
