@@ -8,12 +8,12 @@ import {
 
 const NAV_LINKS = [
   { label: "ABOUT", href: "/about" },
-  { label: "PLAN PROJECT", href: "/plan-project" },
-  { label: "SERVICES", href: "/services/custom-software" },
-  { label: "PROCESS", href: "/#process" },
+  { label: "CAPABILITIES", href: "/#services" },
+  { label: "SYSTEMS", href: "/#products" },
+  { label: "APPROACH", href: "/approach" },
+  { label: "INDUSTRIES", href: "/industries" },
   { label: "WORK", href: "/work" },
-  { label: "INDUSTRIES", href: "/industries/finance" },
-  { label: "TALK", href: "/contact" },
+  { label: "CONTACT", href: "/contact" },
 ];
 
 export function Logo({ size = 28 }: { size?: number }) {
