@@ -12,12 +12,10 @@ export function seoHead({ title, description, path, noindex = false }: { title: 
       { property: "og:title", content: title },
       { property: "og:description", content: description },
       { property: "og:url", content: url },
-      { property: "og:image", content: SITE_ORIGIN + "/og-image.jpg" },
-      { name: "twitter:card", content: "summary_large_image" },
+      { name: "twitter:card", content: "summary" },
       { name: "twitter:site", content: "@ZehanxTech" },
       { name: "twitter:title", content: title },
       { name: "twitter:description", content: description },
-      { name: "twitter:image", content: SITE_ORIGIN + "/og-image.jpg" }
     ],
     links: [{ rel: "canonical", href: url }]
   };
