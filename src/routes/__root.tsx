@@ -24,7 +24,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { title: "ZehanX Tech — Operational Intelligence, Data Systems & Software" },
       { name: "description", content: "Enterprise software, operational data systems, agentic workflows, dashboards and custom commercial applications." },
       { name: "author", content: "ZehanX Tech" },
-      { name: "theme-color", content: "#1f1d1f" },
+      { name: "theme-color", content: "#000000" },
       { name: "robots", content: "index, follow, max-image-preview:large" },
       { property: "og:site_name", content: "ZehanX Tech" },
       { property: "og:type", content: "website" },
@@ -37,7 +37,8 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { rel: "apple-touch-icon", href: "/apple-touch-icon.png" },
       { rel: "preconnect", href: "https://fonts.googleapis.com" },
       { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
-      { rel: "stylesheet", href: "https://fonts.googleapis.com/css2?family=Exo+2:wght@300;400;500&display=swap" },
+      { rel: "stylesheet", href: "https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" },
+      { rel: "stylesheet", href: "https://db.onlinewebfonts.com/c/d08bafd725a4cfc309efb5a88e0b63a5?family=basis33" },
       { rel: "stylesheet", href: appCss }
     ]
   }),
@@ -47,7 +48,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
   errorComponent: ErrorComponent
 });
 function RootShell({ children }: { children: ReactNode }) {
-  return <html lang="en"><head><HeadContent /><script type="importmap" dangerouslySetInnerHTML={{__html: JSON.stringify({imports: {"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","gsap":"https://cdn.jsdelivr.net/npm/gsap@3.12.5/index.js/+esm","gsap/ScrollTrigger":"https://cdn.jsdelivr.net/npm/gsap@3.12.5/ScrollTrigger.js/+esm","lenis":"https://cdn.jsdelivr.net/npm/lenis@1.1.13/+esm"}})}} /></head><body>{children}<Scripts /></body></html>;
+  return <html lang="en"><head><HeadContent /></head><body>{children}<Scripts /></body></html>;
 }
 function RootComponent() {
   const { queryClient } = Route.useRouteContext();
