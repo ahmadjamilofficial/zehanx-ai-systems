@@ -69,7 +69,7 @@ export function About() {
           <Reveal delay={120}>
             <div className="mt-8 max-w-xl space-y-4 text-sm leading-relaxed text-muted-foreground md:text-base">
               <p>
-                ZehanX Tech engineers connected systems for organisations that need a clearer operational picture: decision intelligence, data foundations, authorised site and asset awareness, and analyst workspaces.
+                ZehanX Tech engineers connected systems for organisations that need a clearer operational picture: decision intelligence, data foundations, authorised site surveillance and asset awareness, and human-intelligence analyst workspaces.
               </p>
               <p>
                 We connect databases, APIs, field telemetry, reports and business tools into dependable workflows, dashboards and applications shaped around the way teams operate.
