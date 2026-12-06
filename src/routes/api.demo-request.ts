@@ -81,6 +81,7 @@ export const Route = createFileRoute("/api/demo-request")({
           return Response.json({ error: "We couldn't send your request just now. Please try again or email zehanxtech@gmail.com." }, { status: 503 });
         }
 
+        let confirmationSent = false;
         try {
           await sendGmailMessages([{
             to: details.email,
@@ -88,11 +89,12 @@ export const Route = createFileRoute("/api/demo-request")({
             text: "Hi " + details.name + ",\n\nWe received your request to explore " + details.product + ". Our team will review the information and contact you to coordinate a suitable demonstration.\n\nThank you,\nZehanX Tech",
             html: "<!doctype html><html><body style='margin:0;padding:28px 12px;background:#080808;color:#f5f5f5;font-family:Arial,sans-serif'><table role='presentation' width='100%' style='max-width:620px;margin:auto;border:1px solid #333;background:#111'><tr><td style='padding:28px'><div style='font-size:11px;letter-spacing:3px;color:#ef4444;font-weight:bold'>ZEHANX TECH</div><h1 style='font-size:23px;color:#fff'>Your demo request is with us.</h1><p style='font-size:14px;line-height:1.8;color:#bbb'>Hi " + escapeHtml(details.name) + ", thank you for your interest in " + escapeHtml(details.product) + ". Our team will review your request and contact you to coordinate a suitable demonstration.</p></td></tr></table></body></html>",
           }]);
+          confirmationSent = true;
         } catch (error) {
           console.error("Demo request confirmation email failed:", error instanceof Error ? error.message : "Unknown error");
         }
 
-        return Response.json({ received: true });
+        return Response.json({ received: true, confirmationSent });
       },
     },
   },
