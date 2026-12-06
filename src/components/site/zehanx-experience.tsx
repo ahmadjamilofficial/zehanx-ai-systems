@@ -136,6 +136,7 @@ export function DemoRequestPage() {
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
   const [submitted, setSubmitted] = useState(false);
+  const [confirmationSent, setConfirmationSent] = useState(false);
 
   useEffect(() => {
     const params = new URLSearchParams(window.location.search);
@@ -159,6 +160,7 @@ export function DemoRequestPage() {
       });
       const data = await response.json();
       if (!response.ok) throw new Error(data.error || "We couldn't send your request. Please try again.");
+      setConfirmationSent(Boolean(data.confirmationSent));
       setSubmitted(true);
     } catch (cause) {
       setError(cause instanceof Error ? cause.message : "Something went wrong. Please try again.");
@@ -176,7 +178,7 @@ export function DemoRequestPage() {
     {submitted ? <section className="zx-demo-success" aria-live="polite">
       <Kicker>REQUEST RECEIVED</Kicker>
       <h2>Thank you.<br/><em>We’ll be in touch.</em></h2>
-      <p>Your demo request has been sent to the ZehanX team. A confirmation has been sent to your email address. We’ll review the context and follow up to coordinate a suitable time.</p>
+      <p>Your demo request has been sent to the ZehanX team. {confirmationSent ? "A receipt was also emailed to you." : "Our team will follow up directly to coordinate a suitable time."} We’ll review the context and follow up to coordinate a suitable time.</p>
       <a className="zx-button zx-button-light" href="/platforms">EXPLORE PLATFORMS <ArrowUpRight size={15}/></a>
     </section> : <form className="zx-demo-form" onSubmit={submit}>
       <div className="zx-demo-form-heading"><div><Kicker>DEMO REQUEST</Kicker><h2>Tell us about<br/><em>your requirements.</em></h2></div><span>01 / REQUEST DETAILS</span></div>
