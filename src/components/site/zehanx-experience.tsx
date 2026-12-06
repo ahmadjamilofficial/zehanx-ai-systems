@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, type ReactNode } from "react";
+import { useEffect, useRef, useState, type FormEvent, type ReactNode } from "react";
 import { ArrowDown, ArrowRight, ArrowUpRight, Activity, Boxes, BrainCircuit, Database, Eye, GitBranch, Layers3, LockKeyhole, Menu, Network, ShieldCheck, Workflow, X } from "lucide-react";
 import { CAL_URL, EMAIL, WHATSAPP_DISPLAY, WHATSAPP_URL, X_URL } from "@/lib/site";
 
@@ -146,7 +146,7 @@ export function DemoRequestPage() {
 
   const update = (key: keyof DemoRequest, value: string) => setDetails((current) => ({ ...current, [key]: value }));
 
-  const submit = async (event: React.FormEvent<HTMLFormElement>) => {
+  const submit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     if (busy || !consent) return;
     setBusy(true);
