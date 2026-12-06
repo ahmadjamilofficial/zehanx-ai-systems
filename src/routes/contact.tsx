@@ -1,6 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { ContactPage } from "@/components/site/zehanx-experience";
+import { seoHead } from "@/lib/seo";
 export const Route = createFileRoute("/contact")({
   component: ContactPage,
-  head: () => ({ meta: [{ title: "Contact ZehanX Tech | Schedule a Briefing" }, { name: "description", content: "Contact ZehanX Tech by email, WhatsApp text or schedule a project briefing." }] })
+  head: () => seoHead({ title: "Contact ZehanX Tech | Discuss an AI or Software Project", description: "Contact ZehanX Tech to discuss custom AI, machine learning, data engineering, automation, dashboards or software development.", path: "/contact" })
 });
