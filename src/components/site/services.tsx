@@ -1,12 +1,14 @@
 import { Reveal } from "./reveal";
 
 const SERVICES = [
-  { num: "01", slug: "custom-software", title: "CUSTOM SOFTWARE & WEB APPS", desc: "Purpose-built applications and platforms designed around your workflows and users.", bullets: ["Web apps, portals and customer platforms", "Frontend, backend and API integrations", "Testing, deployment and handover"] },
-  { num: "02", slug: "business-systems", title: "BUSINESS SYSTEMS & AUTOMATION", desc: "Connected operations tools that reduce repetitive work and improve visibility.", bullets: ["ERP/CRM integrations and dashboards", "Internal tools and approval workflows", "WhatsApp and process automation"] },
-  { num: "03", slug: "websites", title: "WEBSITES & E-COMMERCE", desc: "Responsive digital experiences built for clarity, speed and conversion.", bullets: ["Business websites and landing pages", "Online stores and payment integrations", "CMS, analytics and technical SEO"] },
-  { num: "04", slug: "ai-ml", title: "AI & ML SYSTEMS", desc: "Production-focused AI capabilities integrated into real products and workflows.", bullets: ["LLM applications and intelligent agents", "Machine learning and model evaluation", "Deployment, monitoring and integration"] },
-  { num: "05", slug: "data-engineering", title: "DATA ENGINEERING & DATASETS", desc: "Reliable data foundations for analytics, applications and machine learning.", bullets: ["Data pipelines and transformations", "Cleaning, annotation and quality controls", "Training-ready datasets and documentation"] },
-  { num: "06", slug: "zehanx-ml-platform", title: "THE ZEHANX ML PLATFORM", desc: "A platform direction for managing model and data workflows.", bullets: ["Data ingestion and model workflows", "Experiment tracking and evaluation", "Deployment workflow foundations"] },
+  { num: "01", slug: "meridian", title: "DECISION INTELLIGENCE", desc: "Operational workspaces that connect fragmented information to decisions teams need to make.", bullets: ["Unified operational picture and event views", "Maps, timelines and relationship views", "Decision logs, exceptions and human review"] },
+  { num: "02", slug: "atlas", title: "DATA FOUNDATIONS & DATABASES", desc: "Connected data infrastructure for databases, documents, APIs and business systems.", bullets: ["Database architecture and integrations", "Data modelling, validation and lineage", "Governed access and reliable foundations"] },
+  { num: "03", slug: "sentinel", title: "AUTHORISED SITE & ASSET AWARENESS", desc: "Transparent monitoring for approved facilities, equipment and operational environments.", bullets: ["Facility and asset telemetry", "Equipment health and environmental events", "Purpose limitation, retention and audit controls"] },
+  { num: "04", slug: "signal", title: "HUMAN-INSIGHT ANALYSIS WORKSPACES", desc: "Analyst tools for organising authorised reports, interview notes and human-submitted observations.", bullets: ["Structured report intake and provenance", "Evidence references and analyst annotations", "Review history and purpose-based access"] },
+  { num: "05", slug: "axiom", title: "GOVERNED AGENTIC SYSTEMS", desc: "AI agents connected to approved tools, repeatable processes and human approval gates.", bullets: ["Agent and tool orchestration", "Evaluations, execution traces and versioning", "Human checkpoints and rollback paths"] },
+  { num: "06", slug: "relay", title: "DATA PIPELINES & INTEGRATION", desc: "Reliable ETL, ELT and API workflows connecting the systems an organisation already uses.", bullets: ["Batch and event-driven pipelines", "Transformations, retries and validation", "Monitoring, documentation and handover"] },
+  { num: "07", slug: "prism", title: "DASHBOARDS & DATA REPRESENTATION", desc: "Clear analytical views that make complex datasets usable for operators and decision-makers.", bullets: ["Dashboards, maps, charts and timelines", "KPI definitions and drill-down reporting", "Responsive analyst and executive workspaces"] },
+  { num: "08", slug: "forge", title: "COMMERCIAL SOFTWARE & APPLICATIONS", desc: "Purpose-built software, websites, portals and digital products shaped around your business.", bullets: ["Web and mobile applications", "Customer portals, internal tools and e-commerce", "Databases, APIs, deployment and support"] },
 ];
 
 export function Services() {
@@ -24,7 +26,7 @@ export function Services() {
           WHAT WE <span className="font-pixel text-[1.15em]">BUILD</span>
         </h2>
         <p className="mt-5 max-w-xl text-sm leading-relaxed text-muted-foreground md:text-base">
-          From complete software products and websites to business automation and production AI, we take projects from discovery through deployment.
+          From operational intelligence and authorised site awareness to data infrastructure, agentic workflows and commercial software, we design, engineer and deploy complete systems.
         </p>
       </Reveal>
       <div className="mt-12">
@@ -45,6 +47,53 @@ export function Services() {
           </Reveal>
         ))}
         <div className="border-t border-line" />
+      </div>
+    </section>
+  );
+}
+
+
+const PRODUCTS = [
+  { slug: "meridian", code: "01", name: "MERIDIAN", category: "Decision intelligence", description: "A unified operational picture for decisions, events, exceptions and coordinated response." },
+  { slug: "atlas", code: "02", name: "ATLAS", category: "Data foundations", description: "Databases, integrations, data modelling, lineage and governed access in one foundation." },
+  { slug: "sentinel", code: "03", name: "SENTINEL", category: "Site & asset awareness", description: "Authorised facility, equipment and environmental monitoring with clear audit controls." },
+  { slug: "signal", code: "04", name: "SIGNAL", category: "Human insight", description: "An analyst workspace for authorised reports, source provenance and human review." },
+  { slug: "axiom", code: "05", name: "AXIOM", category: "Agentic systems", description: "Governed agents that use approved tools, traceable workflows and human checkpoints." },
+  { slug: "relay", code: "06", name: "RELAY", category: "Data pipelines", description: "ETL, ELT and API pipelines that keep information moving reliably between systems." },
+  { slug: "prism", code: "07", name: "PRISM", category: "Data representation", description: "Dashboards, maps, charts and analytical views that make complex information legible." },
+  { slug: "forge", code: "08", name: "FORGE", category: "Commercial software", description: "Custom websites, portals, e-commerce, mobile apps and database-backed applications." },
+];
+
+export function Products() {
+  return (
+    <section id="products" className="scroll-mt-20 border-y border-line px-5 py-24 sm:px-6 md:px-10 md:py-32 lg:px-14" aria-labelledby="products-heading">
+      <Reveal>
+        <p className="font-pixel text-sm uppercase tracking-widest text-muted-foreground">03 / Product systems</p>
+        <h2 id="products-heading" className="mt-6 text-3xl font-medium uppercase tracking-wide md:text-5xl">
+          THE ZEHANX <span className="font-pixel text-[1.15em]">SYSTEMS</span>
+        </h2>
+        <p className="mt-5 max-w-2xl text-sm leading-relaxed text-muted-foreground md:text-base">
+          Eight connected product directions, designed to work independently or as parts of a larger operational environment.
+        </p>
+      </Reveal>
+      <div className="mt-12 grid grid-cols-1 gap-px bg-line sm:grid-cols-2 xl:grid-cols-4">
+        {PRODUCTS.map((product, i) => (
+          <Reveal key={product.slug} delay={i * 45} className="bg-background">
+            <a href={`/services/${product.slug}`} className="group flex h-full min-h-[230px] flex-col p-6 transition-colors hover:bg-card md:p-7">
+              <div className="flex items-center justify-between">
+                <span className="font-pixel text-xs text-muted-foreground">{product.code} / 08</span>
+                <span className="text-accent transition-transform group-hover:translate-x-1 group-hover:-translate-y-1">↗</span>
+              </div>
+              <h3 className="mt-8 text-2xl font-semibold tracking-wider">{product.name}</h3>
+              <p className="mt-2 font-pixel text-[10px] uppercase tracking-widest text-accent">{product.category}</p>
+              <p className="mt-4 text-sm leading-relaxed text-muted-foreground">{product.description}</p>
+              <span className="mt-auto pt-6 text-xs tracking-widest text-foreground/80">EXPLORE SYSTEM <span aria-hidden="true">→</span></span>
+            </a>
+          </Reveal>
+        ))}
+      </div>
+      <div className="mt-8">
+        <a href="/platforms" className="inline-flex border border-line px-5 py-3 text-xs tracking-widest transition-colors hover:border-accent hover:text-accent">VIEW ALL SYSTEMS <span className="ml-3">↗</span></a>
       </div>
     </section>
   );
