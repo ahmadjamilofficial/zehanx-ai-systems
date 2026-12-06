@@ -116,32 +116,51 @@ export function Contact() {
 
 export function Footer() {
   const year = new Date().getFullYear();
+  const groups = [
+    { title: "SYSTEMS", links: [["Meridian","/services/meridian"],["Atlas","/services/atlas"],["Sentinel","/services/sentinel"],["Signal","/services/signal"],["Axiom","/services/axiom"],["Relay","/services/relay"],["Prism","/services/prism"],["Forge","/services/forge"]] },
+    { title: "CAPABILITIES", links: [["Decision intelligence","/services/meridian"],["Data foundations & databases","/services/atlas"],["Site & asset awareness","/services/sentinel"],["Human-insight analysis","/services/signal"],["Agentic workflows","/services/axiom"],["Pipelines & integrations","/services/relay"],["Dashboards & analytics","/services/prism"],["Custom software","/services/forge"]] },
+    { title: "COMPANY", links: [["About ZehanX","/about"],["Our approach","/approach"],["Industries","/industries"],["Platforms","/platforms"],["Work","/work"],["Insights","/insights"],["Plan a project","/plan-project"],["Request a demo","/request-demo"]] },
+    { title: "CONNECT", links: [["Contact","/contact"],["Book a meeting",CAL_URL],["Email us","mailto:" + EMAIL],["WhatsApp",WHATSAPP_URL],["X / Twitter",X_URL],["Privacy","/privacy"],["Security","/security"],["Terms","/terms"]] },
+  ];
   return (
-    <footer className="border-t border-line px-4 py-7 sm:px-6 sm:py-8 md:px-10 lg:px-14">
-      <div className="grid min-w-0 grid-cols-1 gap-6 sm:grid-cols-[1fr_auto] sm:items-center sm:gap-x-8 sm:gap-y-5">
-        <div className="flex min-w-0 items-center justify-between gap-4 sm:justify-start">
-          <div className="flex shrink-0 items-center gap-3">
-            <a href="/" aria-label="ZehanX Tech home" className="transition-opacity hover:opacity-70">
-              <Logo size={22} />
-            </a>
-            <span className="font-pixel text-xs text-muted-foreground">ZEHANX TECH</span>
-          </div>
-          <p className="text-right text-[10px] leading-5 text-muted-foreground sm:text-left sm:text-xs">
-            &copy; {year} ZehanX Tech. All rights reserved.
-          </p>
-        </div>
-        <nav aria-label="Footer" className="grid grid-cols-2 gap-x-4 gap-y-4 border-t border-line pt-5 text-xs text-muted-foreground sm:flex sm:flex-wrap sm:justify-end sm:gap-x-5 sm:gap-y-3 sm:border-0 sm:pt-0">
-          <a href="/about" className="py-1 transition-opacity hover:opacity-70">About</a>
-          <a href="/services/custom-software" className="py-1 transition-opacity hover:opacity-70">Services</a>
-          <a href="/work" className="py-1 transition-opacity hover:opacity-70">Work</a>
-          <a href="/contact" className="py-1 transition-opacity hover:opacity-70">Contact</a>
-          <a href="/privacy" className="py-1 transition-opacity hover:opacity-70">Privacy</a>
-          <a href="/terms" className="py-1 transition-opacity hover:opacity-70">Terms</a>
-          <a href="/security" className="py-1 transition-opacity hover:opacity-70">Security</a>
-          <a href={`mailto:${EMAIL}`} className="col-span-2 break-all py-1 transition-opacity hover:opacity-70 sm:col-span-1">
-            {EMAIL}
+    <footer className="border-t border-line bg-background px-5 pb-8 pt-16 sm:px-6 md:px-10 md:pt-20 lg:px-14">
+      <div className="grid grid-cols-1 gap-12 border-b border-line pb-14 lg:grid-cols-[1.4fr_2.6fr] lg:gap-16">
+        <div>
+          <a href="/" aria-label="ZehanX Tech home" className="inline-flex items-center gap-3 text-foreground transition-opacity hover:opacity-70">
+            <Logo size={34} />
+            <span className="font-pixel text-sm tracking-widest">ZEHANX TECH</span>
           </a>
-        </nav>
+          <p className="mt-6 max-w-sm text-sm leading-relaxed text-muted-foreground">
+            Operational intelligence, data infrastructure and commercial software engineered for organisations working with complex systems and information.
+          </p>
+          <p className="mt-5 max-w-sm text-xs leading-relaxed text-muted-foreground">
+            Authorised site and asset awareness. Human-submitted insight workflows. Governed automation with human review.
+          </p>
+          <a href="/plan-project" className="mt-8 inline-flex items-center gap-3 border border-accent bg-accent px-5 py-3 text-xs font-semibold tracking-widest text-accent-foreground transition-opacity hover:opacity-85">
+            PLAN YOUR PROJECT <ArrowUpRight size={14} />
+          </a>
+        </div>
+        <div className="grid grid-cols-2 gap-x-5 gap-y-10 sm:grid-cols-4 sm:gap-x-7">
+          {groups.map((group) => (
+            <div key={group.title}>
+              <h3 className="font-pixel text-xs tracking-widest text-foreground">{group.title}</h3>
+              <ul className="mt-5 space-y-3">
+                {group.links.map(([label, href]) => (
+                  <li key={label}>
+                    <a href={href} className="break-words text-xs leading-relaxed text-muted-foreground transition-colors hover:text-foreground">{label}</a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
+        </div>
+      </div>
+      <div className="grid grid-cols-1 gap-5 pt-7 text-xs text-muted-foreground sm:grid-cols-[1fr_auto] sm:items-center">
+        <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
+          <span>© {year} ZehanX Tech. All rights reserved.</span>
+          <span>Engineering from complex data to operational clarity.</span>
+        </div>
+        <a href={"mailto:" + EMAIL} className="break-all transition-colors hover:text-foreground">{EMAIL}</a>
       </div>
     </footer>
   );
