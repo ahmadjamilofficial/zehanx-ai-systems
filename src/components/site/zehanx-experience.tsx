@@ -102,7 +102,111 @@ export function PlatformDetailPage({slug}:{slug:string}){
  const aliases:Record<string,string>={"custom-software":"forge","business-systems":"meridian","websites":"forge","ai-ml":"axiom","data-engineering":"relay","zehanx-ml-platform":"atlas"};
  const item=PLATFORMS.find(p=>p.slug===(aliases[slug]||slug));
  if(!item)return <Shell><main className="zx-inner-page"><Kicker>PLATFORM / NOT FOUND</Kicker><h1>System not found.</h1><a className="zx-text-link" href="/platforms">BACK TO PLATFORMS <ArrowUpRight size={15}/></a></main></Shell>;
- return <Shell><main className="zx-detail-page"><div className="zx-detail-hero"><div><Kicker>PLATFORM {item.code} / {item.category}</Kicker><h1>{item.name}<br/><em>{item.line}</em></h1><p>{item.description}</p><a className="zx-button zx-button-light" href={CAL_URL} target="_blank" rel="noreferrer">DISCUSS THIS SYSTEM <ArrowUpRight size={15}/></a></div><div className="zx-detail-orbit"><div className="zx-detail-orbit-core">{item.code}</div><span className="zx-detail-orbit-caption">ZEHANX / SYSTEMS</span></div></div><div className="zx-detail-body"><div><Kicker>OVERVIEW</Kicker><h2>Designed around<br/><em>the work itself.</em></h2></div><div><p>{item.detail}</p><p>Every implementation begins with a requirements review. We define data sources, users, permissions, integrations, delivery milestones and acceptance criteria before engineering begins.</p></div></div><div className="zx-detail-capabilities"><Kicker>CORE CAPABILITIES</Kicker><div>{item.capabilities.map((c,i)=><div key={c}><span>0{i+1}</span><strong>{c}</strong><ArrowUpRight size={15}/></div>)}</div></div><div className="zx-detail-next"><span>CONTINUE EXPLORING</span><a href="/platforms">ALL PLATFORMS <ArrowUpRight size={15}/></a><a href="/approach">OUR APPROACH <ArrowUpRight size={15}/></a><a href="/contact">CONTACT <ArrowUpRight size={15}/></a></div></main></Shell>;
+ return <Shell><main className="zx-detail-page"><div className="zx-detail-hero"><div><Kicker>PLATFORM {item.code} / {item.category}</Kicker><h1>{item.name}<br/><em>{item.line}</em></h1><p>{item.description}</p><a className="zx-button zx-button-light" href={"/request-demo?product="+item.slug}>REQUEST A DEMO <ArrowUpRight size={15}/></a></div><div className="zx-detail-orbit"><div className="zx-detail-orbit-core">{item.code}</div><span className="zx-detail-orbit-caption">ZEHANX / SYSTEMS</span></div></div><div className="zx-detail-body"><div><Kicker>OVERVIEW</Kicker><h2>Designed around<br/><em>the work itself.</em></h2></div><div><p>{item.detail}</p><p>Every implementation begins with a requirements review. We define data sources, users, permissions, integrations, delivery milestones and acceptance criteria before engineering begins.</p></div></div><div className="zx-detail-capabilities"><Kicker>CORE CAPABILITIES</Kicker><div>{item.capabilities.map((c,i)=><div key={c}><span>0{i+1}</span><strong>{c}</strong><ArrowUpRight size={15}/></div>)}</div></div><div className="zx-detail-next"><span>CONTINUE EXPLORING</span><a href="/platforms">ALL PLATFORMS <ArrowUpRight size={15}/></a><a href="/approach">OUR APPROACH <ArrowUpRight size={15}/></a><a href="/contact">CONTACT <ArrowUpRight size={15}/></a></div></main></Shell>;
+}
+
+
+
+type DemoRequest = {
+  product: string;
+  name: string;
+  email: string;
+  company: string;
+  role: string;
+  phone: string;
+  useCase: string;
+  timeline: string;
+};
+
+const EMPTY_DEMO: DemoRequest = {
+  product: "",
+  name: "",
+  email: "",
+  company: "",
+  role: "",
+  phone: "",
+  useCase: "",
+  timeline: "Exploring / no fixed timeline",
+};
+
+export function DemoRequestPage() {
+  const [details, setDetails] = useState<DemoRequest>(EMPTY_DEMO);
+  const [consent, setConsent] = useState(false);
+  const [website, setWebsite] = useState("");
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState("");
+  const [submitted, setSubmitted] = useState(false);
+
+  useEffect(() => {
+    const params = new URLSearchParams(window.location.search);
+    const slug = params.get("product") || "";
+    const selected = PLATFORMS.find((platform) => platform.slug === slug);
+    setDetails((current) => ({ ...current, product: selected?.name || (slug ? slug.replace(/-/g, " ") : "") }));
+  }, []);
+
+  const update = (key: keyof DemoRequest, value: string) => setDetails((current) => ({ ...current, [key]: value }));
+
+  const submit = async (event: React.FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+    if (busy || !consent) return;
+    setBusy(true);
+    setError("");
+    try {
+      const response = await fetch("/api/demo-request", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ ...details, consent: true, website }),
+      });
+      const data = await response.json();
+      if (!response.ok) throw new Error(data.error || "We couldn't send your request. Please try again.");
+      setSubmitted(true);
+    } catch (cause) {
+      setError(cause instanceof Error ? cause.message : "Something went wrong. Please try again.");
+    } finally {
+      setBusy(false);
+    }
+  };
+
+  return <Shell><main className="zx-inner-page zx-demo-page">
+    <div className="zx-inner-hero">
+      <Kicker>ZEHANX TECH / PRODUCT BRIEFING</Kicker>
+      <h1>See what the system<br/><em>could do for you.</em></h1>
+      <p>Tell us a little about your organisation and what you want to explore. Our team will review your request and arrange a focused product demonstration.</p>
+    </div>
+    {submitted ? <section className="zx-demo-success" aria-live="polite">
+      <Kicker>REQUEST RECEIVED</Kicker>
+      <h2>Thank you.<br/><em>We’ll be in touch.</em></h2>
+      <p>Your demo request has been sent to the ZehanX team. A confirmation has been sent to your email address. We’ll review the context and follow up to coordinate a suitable time.</p>
+      <a className="zx-button zx-button-light" href="/platforms">EXPLORE PLATFORMS <ArrowUpRight size={15}/></a>
+    </section> : <form className="zx-demo-form" onSubmit={submit}>
+      <div className="zx-demo-form-heading"><div><Kicker>DEMO REQUEST</Kicker><h2>Tell us about<br/><em>your requirements.</em></h2></div><span>01 / REQUEST DETAILS</span></div>
+      <div className="zx-demo-fields">
+        <label><span>Product or system of interest *</span>
+          <select required value={details.product} onChange={(event) => update("product", event.target.value)}>
+            <option value="">Select a platform</option>
+            {PLATFORMS.map((platform) => <option key={platform.slug} value={platform.name}>{platform.name} — {platform.category}</option>)}
+            <option value="Multiple systems / custom solution">Multiple systems / custom solution</option>
+            <option value="Not sure yet">Not sure yet</option>
+          </select>
+        </label>
+        <label><span>Full name *</span><input required minLength={2} maxLength={100} autoComplete="name" value={details.name} onChange={(event) => update("name", event.target.value)} placeholder="Your name"/></label>
+        <label><span>Work email *</span><input required type="email" maxLength={200} autoComplete="email" value={details.email} onChange={(event) => update("email", event.target.value)} placeholder="you@company.com"/></label>
+        <label><span>Organisation *</span><input required minLength={2} maxLength={140} autoComplete="organization" value={details.company} onChange={(event) => update("company", event.target.value)} placeholder="Company or institution"/></label>
+        <label><span>Your role</span><input maxLength={100} autoComplete="organization-title" value={details.role} onChange={(event) => update("role", event.target.value)} placeholder="e.g. Operations Director"/></label>
+        <label><span>Phone / WhatsApp (optional)</span><input type="tel" maxLength={40} autoComplete="tel" value={details.phone} onChange={(event) => update("phone", event.target.value)} placeholder="+1 555 000 0000"/></label>
+        <label className="zx-demo-wide"><span>What would you like to explore? *</span><textarea required minLength={20} maxLength={1800} rows={5} value={details.useCase} onChange={(event) => update("useCase", event.target.value)} placeholder="Describe the workflow, challenge or capability you would like to see in the demonstration."/></label>
+        <label><span>When are you looking to evaluate this?</span>
+          <select value={details.timeline} onChange={(event) => update("timeline", event.target.value)}>
+            <option>Exploring / no fixed timeline</option><option>Immediately</option><option>Within 30 days</option><option>1–3 months</option><option>3–6 months</option>
+          </select>
+        </label>
+        <label className="zx-demo-honeypot" aria-hidden="true"><span>Website</span><input tabIndex={-1} autoComplete="off" value={website} onChange={(event) => setWebsite(event.target.value)}/></label>
+      </div>
+      <label className="zx-demo-consent"><input type="checkbox" checked={consent} onChange={(event) => setConsent(event.target.checked)}/><span>I agree to the <a href="/privacy">Privacy Policy</a> and consent to ZehanX Tech using these details to respond to my demo request.</span></label>
+      {error && <p className="zx-demo-error" role="alert">{error}</p>}
+      <div className="zx-demo-submit"><p>We’ll use your information only to review and respond to this enquiry.</p><button className="zx-button zx-button-light" type="submit" disabled={busy || !consent}>{busy ? "SENDING REQUEST…" : "REQUEST A DEMO"} <ArrowUpRight size={15}/></button></div>
+    </form>}
+  </main></Shell>;
 }
 
 export function IndustriesPage(){return <Shell><main className="zx-inner-page"><div className="zx-inner-hero"><Kicker>ZEHANX TECH / INDUSTRIES</Kicker><h1>Built for the<br/><em>work behind the work.</em></h1><p>We design systems around the operational context of each organisation—its data, constraints, users and outcomes.</p></div><div className="zx-industry-list zx-industry-list-inner">{INDUSTRIES.map((it,i)=><a key={it.slug} href={"/industries/"+it.slug}><span>0{i+1}</span><strong>{it.name}</strong><p>{it.description}</p><ArrowUpRight/></a>)}</div></main></Shell>;}
