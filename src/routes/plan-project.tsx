@@ -1,24 +1,10 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { ProjectPlanner } from "@/components/site/project-planner";
-
+import { seoHead } from "@/lib/seo";
 export const Route = createFileRoute("/plan-project")({
   component: PlanProjectPage,
-  head: () => ({
-    meta: [
-      { title: "Plan Your Project — ZehanX Tech" },
-      { name: "description", content: "Tell ZehanX Tech what you're building through a guided project planning process. Our team will review your brief and get back to you." },
-      { property: "og:title", content: "Plan Your Project — ZehanX Tech" },
-      { property: "og:description", content: "A few focused questions to turn your idea into a clear project brief." },
-      { property: "og:url", content: "https://zehanxtech.vercel.app/plan-project" },
-    ],
-    links: [{ rel: "canonical", href: "https://zehanxtech.vercel.app/plan-project" }],
-  }),
+  head: () => seoHead({ title: "Plan a Software or AI Project | ZehanX Tech", description: "Share your project requirements with ZehanX Tech. Scope custom software, AI and machine learning systems, data pipelines, automation and applications.", path: "/plan-project" })
 });
-
 function PlanProjectPage() {
-  return (
-    <div className="h-screen min-h-0 overflow-hidden bg-background text-foreground" style={{ height: "100dvh" }}>
-      <ProjectPlanner />
-    </div>
-  );
+  return <div className="h-screen min-h-0 overflow-hidden bg-background text-foreground" style={{ height: "100dvh" }}><ProjectPlanner /></div>;
 }
