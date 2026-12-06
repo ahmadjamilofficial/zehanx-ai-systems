@@ -178,7 +178,7 @@ export function DemoRequestPage() {
     {submitted ? <section className="zx-demo-success" aria-live="polite">
       <Kicker>REQUEST RECEIVED</Kicker>
       <h2>Thank you.<br/><em>We’ll be in touch.</em></h2>
-      <p>Your demo request has been sent to the ZehanX team. {confirmationSent ? "A receipt was also emailed to you." : "Our team will follow up directly to coordinate a suitable time."} We’ll review the context and follow up to coordinate a suitable time.</p>
+      <p>Your demo request has been sent to the ZehanX team. {confirmationSent ? "A receipt was also emailed to you." : "We couldn't send an automatic receipt, but your request reached our team."} We’ll review your requirements and contact you to coordinate a suitable demonstration.</p>
       <a className="zx-button zx-button-light" href="/platforms">EXPLORE PLATFORMS <ArrowUpRight size={15}/></a>
     </section> : <form className="zx-demo-form" onSubmit={submit}>
       <div className="zx-demo-form-heading"><div><Kicker>DEMO REQUEST</Kicker><h2>Tell us about<br/><em>your requirements.</em></h2></div><span>01 / REQUEST DETAILS</span></div>
