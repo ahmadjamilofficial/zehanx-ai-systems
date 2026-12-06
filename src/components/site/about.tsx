@@ -2,18 +2,18 @@ import { Reveal } from "./reveal";
 import coreImg from "@/assets/about-core.jpg";
 
 const MARQUEE_ITEMS = [
-  "CUSTOM SOFTWARE",
-  "BUSINESS SYSTEMS",
-  "WEBSITES & E-COMMERCE",
-  "MODEL DEVELOPMENT",
-  "WORKFLOW AUTOMATION",
-  "MODEL EVALUATION",
-  "APPLIED AI SYSTEMS",
-  "DATASET ENGINEERING",
-  "COMPUTER VISION",
-  "NLP",
-  "PRODUCTION ML",
-  "DATA ENGINEERING",
+  "DECISION INTELLIGENCE",
+  "DATA FOUNDATIONS",
+  "DATABASE ENGINEERING",
+  "SITE & ASSET AWARENESS",
+  "HUMAN-INSIGHT ANALYSIS",
+  "AGENTIC WORKFLOWS",
+  "DATA PIPELINES",
+  "DASHBOARDS & MAPS",
+  "DATA REPRESENTATION",
+  "COMMERCIAL SOFTWARE",
+  "WEB & MOBILE APPS",
+  "SYSTEM INTEGRATION",
 ];
 
 export function Marquee() {
@@ -35,9 +35,13 @@ export function Marquee() {
 }
 
 const CAPABILITIES = [
-  "Software built around your workflows",
-  "From idea to production",
-  "AI as an engineering advantage",
+  "Operational intelligence and decision workspaces",
+  "Authorised site, facility and asset awareness",
+  "Human-submitted report analysis with provenance",
+  "Data foundations, databases and integrations",
+  "Governed agents with human approval",
+  "Pipelines, dashboards, maps and analytics",
+  "Commercial websites, portals and applications",
 ];
 
 export function About() {
@@ -58,20 +62,20 @@ export function About() {
               className="mt-6 text-3xl font-medium uppercase tracking-wide md:text-5xl"
               style={{ lineHeight: 1.02 }}
             >
-              SOFTWARE, SYSTEMS AND WEBSITES BUILT AROUND
-              THE WAY YOUR BUSINESS WORKS
+              OPERATIONAL INTELLIGENCE, DATA SYSTEMS AND SOFTWARE
+              BUILT AROUND REAL-WORLD WORKFLOWS
             </h2>
           </Reveal>
           <Reveal delay={120}>
             <div className="mt-8 max-w-xl space-y-4 text-sm leading-relaxed text-muted-foreground md:text-base">
               <p>
-                ZehanX Tech designs and builds the digital products businesses depend on: custom software, websites, operational systems and automation.
+                ZehanX Tech engineers connected systems for organisations that need a clearer operational picture: decision intelligence, data foundations, authorised site and asset awareness, and analyst workspaces.
               </p>
               <p>
-                From discovery to deployment, we align the product with your users, workflows, integrations and operating constraints.
+                We connect databases, APIs, field telemetry, reports and business tools into dependable workflows, dashboards and applications shaped around the way teams operate.
               </p>
               <p>
-                AI and machine learning strengthen the work where they add value; they are part of our toolkit, not the only thing we build.
+                Our work also spans governed agentic systems, data pipelines, interactive maps and analytics, plus commercial software, websites, portals and mobile applications.
               </p>
             </div>
           </Reveal>
