@@ -27,11 +27,9 @@ export const Route = createFileRoute("/")({
       { property: "og:url", content: "https://zehanxtech.vercel.app" },
       { property: "og:type", content: "website" },
       { property: "og:site_name", content: "ZehanX Tech" },
-      { property: "og:image", content: "https://zehanxtech.vercel.app/og-image.jpg" },
-      { name: "twitter:card", content: "summary_large_image" },
+      { name: "twitter:card", content: "summary" },
       { name: "twitter:title", content: SITE_TITLE },
       { name: "twitter:description", content: SITE_DESCRIPTION },
-      { name: "twitter:image", content: "https://zehanxtech.vercel.app/og-image.jpg" },
       { name: "twitter:site", content: "@ZehanxTech" }
     ],
     links: [{ rel: "canonical", href: "https://zehanxtech.vercel.app" }],
