@@ -667,3 +667,27 @@ footer button.bg-primary:focus-visible {
   color: #000000 !important;
   border-color: rgba(0,0,0,.55) !important;
 }
+
+
+/* Hero CTA: the primary button is white-filled, so its label must stay black.
+   Scope this above generic button/experience styles to avoid cascade collisions. */
+.zx-site .zx-hero .zx-hero-buttons > .zx-button-light,
+.zx-site .zx-hero .zx-hero-buttons > .zx-button-light:visited {
+  background: #ffffff !important;
+  color: #000000 !important;
+  border-color: #ffffff !important;
+}
+.zx-site .zx-hero .zx-hero-buttons > .zx-button-light *,
+.zx-site .zx-hero .zx-hero-buttons > .zx-button-light svg {
+  color: #000000 !important;
+}
+.zx-site .zx-hero .zx-hero-buttons > .zx-button-light:hover,
+.zx-site .zx-hero .zx-hero-buttons > .zx-button-light:focus-visible {
+  background: #c7c8cc !important;
+  color: #000000 !important;
+  border-color: #c7c8cc !important;
+}
+.zx-site .zx-hero .zx-hero-buttons > .zx-button-outline,
+.zx-site .zx-hero .zx-hero-buttons > .zx-button-outline * {
+  color: #ffffff !important;
+}
