@@ -1,7 +1,7 @@
 import { ArrowUpRight } from "lucide-react";
 import { Reveal } from "./reveal";
 import { Logo } from "./navbar";
-import { CAL_URL, EMAIL, PHONE_DISPLAY, PHONE_TEL_URL, PHONE_SMS_URL, WHATSAPP_DISPLAY, WHATSAPP_URL, X_URL } from "@/lib/site";
+import { CAL_URL, EMAIL, PHONE_DISPLAY, PHONE_TEL_URL, PHONE_SMS_URL, WHATSAPP_URL, X_URL } from "@/lib/site";
 
 export function Contact() {
   return (
