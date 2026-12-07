@@ -543,3 +543,137 @@ html,body,#root,.zx-site,.zx-scroll-experience,.zx-experience-loader,
 .zx-final-cta button[class*="bg-white"] svg,
 .zx-final-cta a[class*="bg-primary"] svg,
 .zx-final-cta button[class*="bg-primary"] svg { color:#000000!important; }
+
+
+/* Global action contrast guard.
+   Keep semantic foreground colours paired with the actual light/dark surface.
+   These selectors are intentionally global because Radix portals and the exit
+   prompt render outside the homepage wrapper. */
+:root {
+  --accent: #ffffff;
+  --accent-foreground: #000000;
+  --color-accent: #ffffff;
+  --color-accent-foreground: #000000;
+  --color-secondary: #171717;
+  --color-secondary-foreground: #ffffff;
+}
+
+/* Light action surfaces always use dark labels, including icons and nested spans. */
+a.bg-white,
+button.bg-white,
+[role="button"].bg-white,
+a.bg-primary,
+button.bg-primary,
+[role="button"].bg-primary,
+a.bg-accent,
+button.bg-accent,
+[role="button"].bg-accent,
+a[class~="text-primary-foreground"],
+button[class~="text-primary-foreground"],
+[role="button"][class~="text-primary-foreground"],
+a[class~="text-accent-foreground"],
+button[class~="text-accent-foreground"],
+[role="button"][class~="text-accent-foreground"] {
+  color: #000000 !important;
+}
+a.bg-white *,
+button.bg-white *,
+[role="button"].bg-white *,
+a.bg-primary *,
+button.bg-primary *,
+[role="button"].bg-primary *,
+a.bg-accent *,
+button.bg-accent *,
+[role="button"].bg-accent *,
+a[class~="text-primary-foreground"] *,
+button[class~="text-primary-foreground"] *,
+a[class~="text-accent-foreground"] *,
+button[class~="text-accent-foreground"] * {
+  color: inherit !important;
+}
+
+/* Explicit treatment for the floating exit-intent popup and any portal dialog. */
+[role="dialog"] a.bg-primary,
+[role="dialog"] button.bg-primary,
+[role="dialog"] a.bg-accent,
+[role="dialog"] button.bg-accent {
+  background: #ffffff !important;
+  color: #000000 !important;
+  border-color: #ffffff !important;
+}
+[role="dialog"] a.bg-primary *,
+[role="dialog"] button.bg-primary *,
+[role="dialog"] a.bg-accent *,
+[role="dialog"] button.bg-accent * {
+  color: #000000 !important;
+}
+[role="dialog"] a.border,
+[role="dialog"] button.border {
+  background: transparent;
+  color: #ffffff;
+}
+[role="dialog"] a.border:hover,
+[role="dialog"] button.border:hover,
+[role="dialog"] a.border:focus-visible,
+[role="dialog"] button.border:focus-visible {
+  background: #ffffff;
+  color: #000000;
+}
+
+/* Footer calls-to-action: normal state is dark on light; hover remains readable. */
+footer a.bg-accent,
+footer a.bg-primary,
+footer button.bg-accent,
+footer button.bg-primary {
+  background: #ffffff !important;
+  color: #000000 !important;
+  border-color: #ffffff !important;
+}
+footer a.bg-accent *,
+footer a.bg-primary *,
+footer button.bg-accent *,
+footer button.bg-primary * {
+  color: #000000 !important;
+}
+footer a.bg-accent:hover,
+footer a.bg-primary:hover,
+footer button.bg-accent:hover,
+footer button.bg-primary:hover,
+footer a.bg-accent:focus-visible,
+footer a.bg-primary:focus-visible,
+footer button.bg-accent:focus-visible,
+footer button.bg-primary:focus-visible {
+  background: #d9d9d9 !important;
+  color: #000000 !important;
+  border-color: #d9d9d9 !important;
+}
+
+/* Keep outlined controls legible on the site's black surfaces. */
+.zx-button-outline,
+.zx-exp-pill:not(.zx-exp-pill-fill) {
+  color: #ffffff;
+}
+.zx-button-outline:hover,
+.zx-button-outline:focus-visible,
+.zx-exp-pill:not(.zx-exp-pill-fill):hover,
+.zx-exp-pill:not(.zx-exp-pill-fill):focus-visible {
+  color: #ffffff;
+}
+
+/* White closing panel uses black text for every nested action. */
+.zx-final-cta a,
+.zx-final-cta button {
+  color: #000000;
+}
+.zx-final-cta .zx-button-light,
+.zx-final-cta .zx-button-light * {
+  background: #000000 !important;
+  color: #ffffff !important;
+  border-color: #000000 !important;
+}
+.zx-final-cta .zx-button-outline,
+.zx-final-cta .zx-button-outline * {
+  background: transparent !important;
+  color: #000000 !important;
+  border-color: rgba(0,0,0,.55) !important;
+}
