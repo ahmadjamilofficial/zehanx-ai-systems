@@ -1,7 +1,7 @@
 import { ArrowUpRight } from "lucide-react";
 import { Reveal } from "./reveal";
 import { Logo } from "./navbar";
-import { CAL_URL, EMAIL, WHATSAPP_DISPLAY, WHATSAPP_URL, X_URL } from "@/lib/site";
+import { CAL_URL, EMAIL, PHONE_DISPLAY, PHONE_TEL_URL, PHONE_SMS_URL, WHATSAPP_DISPLAY, WHATSAPP_URL, X_URL } from "@/lib/site";
 
 export function Contact() {
   return (
@@ -52,22 +52,18 @@ export function Contact() {
           </a>
         </Reveal>
         <Reveal delay={140}>
-          <a
-            href={WHATSAPP_URL}
-            target="_blank"
-            rel="noreferrer"
-            className="group flex h-full flex-col border border-line p-6 transition-colors hover:border-foreground/30 md:p-8"
-          >
+          <div className="flex h-full flex-col border border-line p-6 md:p-8">
             <p className="font-pixel text-xs uppercase tracking-widest text-muted-foreground">
-              WhatsApp — text only
+              Call · SMS · WhatsApp
             </p>
-            <span className="mt-6 text-lg font-medium md:text-xl">
-              {WHATSAPP_DISPLAY}
+            <span className="mt-6 text-lg font-medium md:text-xl">{PHONE_DISPLAY}</span>
+            <span className="mt-auto pt-6 text-xs text-muted-foreground">Reach us by phone or message</span>
+            <span className="mt-3 flex flex-wrap gap-4 text-xs">
+              <a href={PHONE_TEL_URL} className="underline underline-offset-4">Call</a>
+              <a href={PHONE_SMS_URL} className="underline underline-offset-4">SMS</a>
+              <a href={WHATSAPP_URL} target="_blank" rel="noreferrer" className="underline underline-offset-4">WhatsApp</a>
             </span>
-            <span className="mt-auto pt-6 text-xs text-muted-foreground transition-colors group-hover:text-foreground">
-              Message us, no calls
-            </span>
-          </a>
+          </div>
         </Reveal>
         <Reveal delay={160}>
           <a
