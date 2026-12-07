@@ -567,13 +567,7 @@ button.bg-primary,
 [role="button"].bg-primary,
 a.bg-accent,
 button.bg-accent,
-[role="button"].bg-accent,
-a[class~="text-primary-foreground"],
-button[class~="text-primary-foreground"],
-[role="button"][class~="text-primary-foreground"],
-a[class~="text-accent-foreground"],
-button[class~="text-accent-foreground"],
-[role="button"][class~="text-accent-foreground"] {
+[role="button"].bg-accent {
   color: #000000 !important;
 }
 a.bg-white *,
@@ -584,11 +578,7 @@ button.bg-primary *,
 [role="button"].bg-primary *,
 a.bg-accent *,
 button.bg-accent *,
-[role="button"].bg-accent *,
-a[class~="text-primary-foreground"] *,
-button[class~="text-primary-foreground"] *,
-a[class~="text-accent-foreground"] *,
-button[class~="text-accent-foreground"] * {
+[role="button"].bg-accent * {
   color: inherit !important;
 }
 
