@@ -276,7 +276,7 @@ export function Hero() {
               </a>
             </p>
             <p className="text-xs text-muted-foreground sm:text-right">
-              zehanxtech@gmail.com &bull; WhatsApp (text only)
+              zehanxtech@gmail.com • +92 306 7060074 · Call / SMS / WhatsApp
             </p>
           </div>
         </div>
