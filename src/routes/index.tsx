@@ -43,7 +43,7 @@ export const Route = createFileRoute("/")({
         url: "https://zehanxtech.vercel.app",
         description: SITE_DESCRIPTION,
         email: EMAIL,
-        telephone: "+92-333-8188722",
+        telephone: "+92-306-7060074",
         sameAs: [X_URL],
         knowsAbout: [
           "Operational intelligence software", "Authorised facility and asset awareness",
