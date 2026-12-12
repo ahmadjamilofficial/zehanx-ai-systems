@@ -2,6 +2,7 @@ import { useEffect } from "react";
 import { createFileRoute } from "@tanstack/react-router";
 import { Navbar } from "@/components/site/navbar";
 import { Hero } from "@/components/site/hero";
+import { Pilot } from "@/components/site/pilot";
 import { ExitPrompt } from "@/components/site/exit-prompt";
 import { About, Marquee } from "@/components/site/about";
 import { Process, Products, Services } from "@/components/site/services";
@@ -12,7 +13,7 @@ import { useSmoothScroll } from "@/hooks/use-smooth-scroll";
 import { attachSoundTriggers } from "@/lib/sounds";
 
 const SITE_TITLE = "ZehanX Tech — Operational Intelligence, Data Systems & Software";
-const SITE_DESCRIPTION = "ZehanX Tech builds custom AI and machine learning systems, data engineering pipelines, governed AI agents, operational dashboards and commercial software for organisations in Pakistan and worldwide.";
+const SITE_DESCRIPTION = "ZehanX Tech builds practical business software, data systems and applied AI. Start with a focused two-week workflow pilot, validate the result and scale with confidence.";
 
 export const Route = createFileRoute("/")({
   component: Index,
@@ -20,7 +21,7 @@ export const Route = createFileRoute("/")({
     meta: [
       { title: SITE_TITLE },
       { name: "description", content: SITE_DESCRIPTION },
-      { name: "keywords", content: "AI development company, machine learning engineering, custom software development, data engineering, data pipelines, AI agents, business automation, dashboards, web applications, Pakistan" },
+      { name: "keywords", content: "AI development company, two-week AI pilot, invoice automation, document extraction, workflow automation, machine learning engineering, custom software, data engineering, dashboards, Pakistan" },
       { name: "robots", content: "index, follow, max-image-preview:large" },
       { property: "og:title", content: SITE_TITLE },
       { property: "og:description", content: SITE_DESCRIPTION },
@@ -56,6 +57,7 @@ export const Route = createFileRoute("/")({
           "@type": "OfferCatalog",
           name: "ZehanX Systems",
           itemListElement: [
+            "Two-week workflow pilot",
             "Meridian — decision intelligence",
             "Atlas — data foundations",
             "Sentinel — authorised site and asset awareness",
@@ -79,6 +81,7 @@ function Index() {
       <Navbar />
       <main>
         <Hero />
+        <Pilot />
         <Marquee />
         <About />
         <Services />
