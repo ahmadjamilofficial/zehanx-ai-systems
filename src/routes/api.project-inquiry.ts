@@ -17,6 +17,16 @@ const Body = z.object({
   consent: z.literal(true),
 });
 
+const ContactBody = z.object({
+  kind: z.literal("contact"),
+  name: z.string().trim().min(2).max(100),
+  email: z.string().trim().email().max(200),
+  subject: z.string().trim().min(3).max(120),
+  message: z.string().trim().min(10).max(3000),
+  website: z.string().max(200).optional().default(""),
+  consent: z.literal(true),
+});
+
 const hits = new Map<string, { count: number; reset: number }>();
 function rateLimit(ip: string) {
   const now = Date.now();
@@ -67,9 +77,45 @@ export const Route = createFileRoute("/api/project-inquiry")({
         if (!rateLimit(ip)) {
           return Response.json({ error: "Too many submissions. Please wait a minute and try again." }, { status: 429 });
         }
+
+        let raw: unknown;
+        try {
+          raw = await request.json();
+        } catch {
+          return Response.json({ error: "Please check the required fields and try again." }, { status: 400 });
+        }
+
+        if (typeof raw === "object" && raw !== null && "kind" in raw && raw.kind === "contact") {
+          const parsed = ContactBody.safeParse(raw);
+          if (!parsed.success) return Response.json({ error: "Please check the required fields and try again." }, { status: 400 });
+          const details = parsed.data;
+          if (details.website) return Response.json({ received: true });
+          const inbox = "zehanxtech@gmail.com";
+          try {
+            await sendGmailMessages([{
+              to: inbox,
+              replyTo: details.email,
+              subject: "Website message — " + details.subject,
+              text: [
+                "NEW WEBSITE MESSAGE — ZEHANX TECH", "",
+                "Name: " + details.name,
+                "Email: " + details.email,
+                "Subject: " + details.subject,
+                "", "Message:", details.message,
+                "", "Submitted through the ZehanX Tech homepage contact form.",
+              ].join("\n"),
+              html: "<!doctype html><html><body style='margin:0;padding:28px 12px;background:#080808;color:#f5f5f5;font-family:Arial,sans-serif'><table role='presentation' width='100%' style='max-width:680px;margin:auto;border:1px solid #333;background:#111'><tr><td style='padding:25px 28px;border-bottom:2px solid #b91c1c'><div style='font-size:11px;letter-spacing:3px;color:#ef4444;font-weight:bold'>ZEHANX TECH</div><h1 style='font-size:23px;margin:12px 0 0;color:#fff'>New website message</h1></td></tr><tr><td style='padding:28px'><p style='font-size:12px;color:#999'>FROM</p><p style='font-size:15px;color:#fff'>" + escapeHtml(details.name) + " · " + escapeHtml(details.email) + "</p><p style='font-size:12px;color:#999'>SUBJECT</p><p style='font-size:15px;color:#fff'>" + escapeHtml(details.subject) + "</p><p style='font-size:12px;color:#999'>MESSAGE</p><div style='font-size:14px;line-height:1.8;color:#ddd;white-space:pre-wrap'>" + escapeHtml(details.message) + "</div></td></tr></table></body></html>",
+            }]);
+          } catch (error) {
+            console.error("Website message email failed:", error instanceof Error ? error.message : "Unknown error");
+            return Response.json({ error: "We couldn't send your message just now. Please try again or email zehanxtech@gmail.com." }, { status: 503 });
+          }
+          return Response.json({ received: true });
+        }
+
         let details: z.infer<typeof Body>;
         try {
-          details = Body.parse(await request.json());
+          details = Body.parse(raw);
         } catch {
           return Response.json({ error: "Please check the required fields and try again." }, { status: 400 });
         }
