@@ -1,18 +1,9 @@
 import { useEffect, useState } from "react";
-import { Menu, Volume2, VolumeX, X } from "lucide-react";
-import {
-  isSoundEnabled,
-  onSoundEnabledChange,
-  setSoundEnabled,
-} from "@/lib/sounds";
-
+import { Menu, X } from "lucide-react";
 const NAV_LINKS = [
-  { label: "ABOUT", href: "/about" },
-  { label: "CAPABILITIES", href: "/#services" },
-  { label: "SYSTEMS", href: "/#products" },
-  { label: "APPROACH", href: "/approach" },
-  { label: "INDUSTRIES", href: "/industries" },
   { label: "WORK", href: "/work" },
+  { label: "SERVICES", href: "/#services" },
+  { label: "ABOUT", href: "/about" },
   { label: "CONTACT", href: "/contact" },
 ];
 
@@ -31,27 +22,6 @@ export function Logo({ size = 28 }: { size?: number }) {
         fill="currentColor"
       />
     </svg>
-  );
-}
-
-function SoundToggle() {
-  const [enabled, setEnabled] = useState(true);
-
-  useEffect(() => {
-    setEnabled(isSoundEnabled());
-    return onSoundEnabledChange(setEnabled);
-  }, []);
-
-  return (
-    <button
-      type="button"
-      onClick={() => setSoundEnabled(!enabled)}
-      aria-label={enabled ? "Mute interface sounds" : "Unmute interface sounds"}
-      aria-pressed={enabled}
-      className="p-2 text-foreground transition-opacity hover:opacity-70"
-    >
-      {enabled ? <Volume2 size={16} /> : <VolumeX size={16} />}
-    </button>
   );
 }
 
@@ -105,7 +75,6 @@ export function Navbar() {
             ))}
           </nav>
           <div className="flex items-center gap-1">
-            <SoundToggle />
             <button
               type="button"
               onClick={() => setOpen((current) => !current)}
@@ -168,7 +137,6 @@ export function Navbar() {
           ))}
         </nav>
         <div className="flex shrink-0 flex-col items-center gap-3 border-t border-line px-5 py-5">
-          <SoundToggle />
           <a href="mailto:zehanxtech@gmail.com" className="break-all text-center text-xs text-muted-foreground">
             zehanxtech@gmail.com
           </a>
