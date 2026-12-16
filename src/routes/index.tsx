@@ -2,9 +2,7 @@ import { useEffect } from "react";
 import { createFileRoute } from "@tanstack/react-router";
 import { Navbar } from "@/components/site/navbar";
 import { Hero } from "@/components/site/hero";
-import { Pilot } from "@/components/site/pilot";
-import { ExitPrompt } from "@/components/site/exit-prompt";
-import { About, Marquee } from "@/components/site/about";
+import { About } from "@/components/site/about";
 import { Process, Products, Services } from "@/components/site/services";
 import { Industries, Work } from "@/components/site/work";
 import { Contact, Footer } from "@/components/site/contact";
@@ -81,8 +79,6 @@ function Index() {
       <Navbar />
       <main>
         <Hero />
-        <Pilot />
-        <Marquee />
         <About />
         <Services />
         <Products />
@@ -92,7 +88,6 @@ function Index() {
         <Contact />
       </main>
       <Footer />
-      <ExitPrompt />
     </div>
   );
 }
